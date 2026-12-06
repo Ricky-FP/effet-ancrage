@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudo sobre Estimativas Numéricas</title>
+  <title>Étude sur les estimations numériques</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,42 +11,46 @@
 
     <!-- TELA 1: CONSENTIMENTO -->
     <section id="tela-consentimento" class="tela ativa">
-      <h1>Estudo sobre Estimativas Numéricas</h1>
-      <div class="card">
-        <p>Você está sendo convidado(a) a participar de um breve estudo sobre como as
-        pessoas fazem estimativas numéricas.</p>
+      <h1 data-i18n="consent.title">Étude sur les estimations numériques</h1>
 
-        <p>A tarefa consiste em:</p>
+      <!-- Seletor de idioma -->
+      <div class="seletor-idioma" role="group" aria-label="Language">
+        <span class="rotulo-idioma" data-i18n="lang.label">Langue :</span>
+        <button class="btn-idioma ativo" data-lang="fr" type="button">Français</button>
+        <button class="btn-idioma" data-lang="en" type="button">English</button>
+        <button class="btn-idioma" data-lang="pt" type="button">Português</button>
+      </div>
+
+      <div class="card">
+        <p data-i18n="consent.p1">Vous êtes invité(e) à participer à une brève étude sur la façon dont les gens font des estimations numériques.</p>
+
+        <p data-i18n="consent.task.intro">La tâche consiste à :</p>
         <ol>
-          <li>Girar uma "roda da fortuna" virtual;</li>
-          <li>Responder a uma pergunta de comparação;</li>
-          <li>Fornecer uma estimativa numérica.</li>
+          <li data-i18n="consent.task.1">Faire tourner une « roue de la fortune » virtuelle ;</li>
+          <li data-i18n="consent.task.2">Répondre à une question de comparaison ;</li>
+          <li data-i18n="consent.task.3">Fournir une estimation numérique.</li>
         </ol>
 
-        <p><strong>Duração:</strong> aproximadamente 3 minutos.</p>
+        <p data-i18n="consent.duration"><strong>Durée :</strong> environ 3 minutes.</p>
 
-        <p><strong>Confidencialidade:</strong> nenhum dado pessoal identificável será
-        coletado. As respostas são registradas de forma anônima e usadas apenas para
-        fins acadêmicos. Sua participação é voluntária e você pode interromper a
-        qualquer momento fechando a página.</p>
+        <p data-i18n="consent.confidentiality"><strong>Confidentialité :</strong> aucune donnée personnelle identifiable ne sera collectée. Les réponses sont enregistrées de manière anonyme et utilisées uniquement à des fins académiques. Votre participation est volontaire et vous pouvez interrompre à tout moment en fermant la page.</p>
 
-        <p>Ao clicar em "Aceito e desejo participar", você declara ter lido e
-        concordado com estes termos.</p>
+        <p data-i18n="consent.agree">En cliquant sur « J'accepte et souhaite participer », vous déclarez avoir lu et accepté ces conditions.</p>
       </div>
-      <button id="btn-consentir" class="btn btn-primario">Aceito e desejo participar</button>
+      <button id="btn-consentir" class="btn btn-primario" data-i18n="consent.button">J'accepte et souhaite participer</button>
     </section>
 
     <!-- TELA 2: INSTRUÇÕES + RODA -->
     <section id="tela-roda" class="tela">
-      <h1>Roda da Fortuna</h1>
+      <h1 data-i18n="wheel.title">La Roue de la Fortune</h1>
       <div class="card">
-        <p>Clique no botão abaixo para <strong>girar a roda da fortuna</strong>.</p>
-        <p>Observe com atenção o número em que ela parar.</p>
+        <p data-i18n="wheel.instruction1">Cliquez sur le bouton ci-dessous pour faire tourner la roue de la fortune.</p>
+        <p data-i18n="wheel.instruction2">Observez attentivement le nombre sur lequel elle s'arrête.</p>
       </div>
 
       <div class="roda-wrapper">
         <div class="ponteiro" aria-hidden="true">▼</div>
-        <svg id="roda" viewBox="0 0 300 300" role="img" aria-label="Roda da fortuna">
+        <svg id="roda" viewBox="0 0 300 300" role="img" aria-label="Roue de la fortune">
           <g id="grupo-roda"></g>
           <circle cx="150" cy="150" r="18" fill="#1f2937" />
           <circle cx="150" cy="150" r="8" fill="#ffffff" />
@@ -54,58 +58,53 @@
       </div>
 
       <div id="resultado-roda" class="resultado-roda oculto" aria-live="polite">
-        A roda parou em: <span id="valor-ancora"></span>
+        <span data-i18n="wheel.result">La roue s'est arrêtée sur :</span> <span id="valor-ancora"></span>
       </div>
 
       <div class="acoes">
-        <button id="btn-girar" class="btn btn-primario">Girar a roda</button>
-        <button id="btn-continuar-roda" class="btn btn-secundario oculto">Continuar →</button>
+        <button id="btn-girar" class="btn btn-primario" data-i18n="wheel.spin">Faire tourner la roue</button>
+        <button id="btn-continuar-roda" class="btn btn-secundario oculto" data-i18n="wheel.continue">Continuer →</button>
       </div>
     </section>
 
     <!-- TELA 3: PERGUNTA DE COMPARAÇÃO -->
     <section id="tela-comparacao" class="tela">
-      <h1>Pergunta</h1>
+      <h1 data-i18n="comparison.title">Question</h1>
       <div class="card pergunta">
-        <p>O número de países africanos que são membros da ONU é
-        <strong>maior ou menor</strong> que <span id="ancora-comparacao" class="ancora"></span>?</p>
+        <p data-i18n="comparison.question">Le nombre de pays africains membres de l'ONU est-il supérieur ou inférieur à 65 ?</p>
       </div>
       <div class="acoes">
-        <button id="btn-maior" class="btn btn-primario">Maior</button>
-        <button id="btn-menor" class="btn btn-secundario">Menor</button>
+        <button id="btn-maior" class="btn btn-primario" data-i18n="comparison.greater">Supérieur</button>
+        <button id="btn-menor" class="btn btn-secundario" data-i18n="comparison.less">Inférieur</button>
       </div>
     </section>
 
     <!-- TELA 4: ESTIMATIVA -->
     <section id="tela-estimativa" class="tela">
-      <h1>Sua Estimativa</h1>
+      <h1 data-i18n="estimate.title">Votre estimation</h1>
       <div class="card">
-        <p>Qual é, na sua opinião, o número de países africanos que são membros da ONU?</p>
-        <p class="dica">Digite um número inteiro (sua melhor estimativa).</p>
+        <p data-i18n="estimate.question">Selon vous, quel est le nombre de pays africains membres de l'ONU ?</p>
+        <p class="dica" data-i18n="estimate.hint">Saisissez un nombre entier (votre meilleure estimation).</p>
       </div>
       <div class="formulario">
-        <input type="number" id="campo-estimativa" min="0" step="1" placeholder="Ex.: 30" inputmode="numeric" />
-        <button id="btn-enviar-estimativa" class="btn btn-primario">Enviar estimativa</button>
+        <input type="number" id="campo-estimativa" min="0" step="1" inputmode="numeric"
+               data-i18n-placeholder="estimate.placeholder" placeholder="Ex. : 30" />
+        <button id="btn-enviar-estimativa" class="btn btn-primario" data-i18n="estimate.button">Envoyer l'estimation</button>
       </div>
-      <p id="erro-estimativa" class="erro oculto">Por favor, digite um número inteiro válido (0 ou maior).</p>
+      <p id="erro-estimativa" class="erro oculto" data-i18n="estimate.error">Veuillez saisir un nombre entier valide (0 ou plus).</p>
     </section>
 
     <!-- TELA 5: DEBRIEFING -->
     <section id="tela-debriefing" class="tela">
-      <h1>Obrigado pela sua participação!</h1>
+      <h1 data-i18n="debrief.title">Merci de votre participation !</h1>
       <div class="card">
-        <p><strong>Objetivo real do estudo:</strong> esta pesquisa investiga o
-        <em>efeito de ancoragem</em> (Tversky &amp; Kahneman, 1974) — a tendência de
-        nossas estimativas numéricas serem influenciadas por um valor inicial arbitrário.</p>
+        <p data-i18n="debrief.objective"><strong>Objectif réel de l'étude :</strong> cette recherche étudie l'<em>effet d'ancrage</em> (Tversky &amp; Kahneman, 1974) — la tendance de nos estimations numériques à être influencées par une valeur initiale arbitraire.</p>
 
-        <p>Na verdade, a roda da fortuna foi programada para parar sempre em
-        <strong>10</strong> ou <strong>65</strong>, de forma aleatória. Se as estimativas
-        dos participantes que viram 65 forem, em média, maiores do que as dos que viram 10,
-        isso evidencia o efeito de ancoragem.</p>
+        <p data-i18n="debrief.explanation">En réalité, la roue de la fortune était programmée pour s'arrêter toujours sur <strong>10</strong> ou <strong>65</strong>, de manière aléatoire. Si les estimations des participants ayant vu 65 sont, en moyenne, plus élevées que celles des participants ayant vu 10, cela met en évidence l'effet d'ancrage.</p>
 
-        <p>Suas respostas foram registradas de forma <strong>anônima</strong>.</p>
+        <p data-i18n="debrief.anonymity">Vos réponses ont été enregistrées de manière <strong>anonyme</strong>.</p>
       </div>
-      <button id="btn-finalizar" class="btn btn-primario">Finalizar</button>
+      <button id="btn-finalizar" class="btn btn-primario" data-i18n="debrief.finish">Terminer</button>
       <p id="status-envio" class="status oculto" aria-live="polite"></p>
     </section>
 

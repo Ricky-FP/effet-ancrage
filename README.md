@@ -1,111 +1,114 @@
-# Efeito de Ancoragem: Experimento Cognitivo Online
+# Effet d'Ancrage : Expérience Cognitive en Ligne
 
-**Autor:** Ricardo Pineiro
+**Auteur :** Ricardo Pineiro
 
-Um experimento cognitivo online completo sobre o **Efeito de Ancoragem**, baseado no estudo clássico de Tversky e Kahneman (1974). O experimento é executado em um site estático (GitHub Pages) e coleta os dados dos participantes automaticamente em um backend gratuito (Firebase Realtime Database).
+Une expérience cognitive en ligne complète sur l'**effet d'ancrage**, basée sur l'étude classique de Tversky et Kahneman (1974). L'expérience est exécutée sur un site statique (GitHub Pages) et collecte automatiquement les données des participants dans un backend gratuit (Firebase Realtime Database).
 
-> 🔗 **Link do experimento publicado:** `https://Ricky-FP.github.io/experimento-ancoragem/`
+L'interface est disponible en **trois langues** — **français** (par défaut), **anglais** et **portugais** — sélectionnables sur la première page.
 
----
-
-## 1. Introdução
-
-O **efeito de ancoragem** é um viés cognitivo segundo o qual a estimativa numérica de uma pessoa é sistematicamente influenciada por um valor inicial arbitrário — a "âncora" — mesmo quando esse valor é sabidamente aleatório ou irrelevante para a pergunta em questão.
-
-Tversky e Kahneman (1974) demonstraram esse fenômeno em uma série de experimentos. Em um deles, os participantes giravam uma **roda da fortuna** que, secretamente, era manipulada para parar apenas em **10** ou **65**. Em seguida, eram questionados sobre a porcentagem de países africanos na ONU. O resultado foi notável: os participantes que viram o número **65** produziram estimativas médias **significativamente maiores** do que os que viram o número **10**, ainda que o número da roda fosse claramente aleatório e não tivesse qualquer relação com a pergunta.
-
-Este projeto reproduz esse paradigma experimental em ambiente digital, com o objetivo de demonstrar que um valor numérico irrelevante pode "ancorar" o julgamento de estimativa.
+> 🔗 **Lien de l'expérience publiée :** `https://Ricky-FP.github.io/effet-ancrage/`
 
 ---
 
-## 2. Método
+## 1. Introduction
 
-### 2.1 Design
+L'**effet d'ancrage** est un biais cognitif selon lequel l'estimation numérique d'une personne est systématiquement influencée par une valeur initiale arbitraire — l'« ancre » — même lorsque cette valeur est connue pour être aléatoire ou sans rapport avec la question posée.
 
-- **Delineamento:** entre-participantes (between-subjects), com **duas condições**:
-  - **Condição âncora alta** — a roda para em **65**;
-  - **Condição âncora baixa** — a roda para em **10**.
-- Cada participante é **alocado aleatoriamente** a apenas uma condição no carregamento da página (`Math.random() < 0.5`).
+Tversky et Kahneman (1974) ont démontré ce phénomène dans une série d'expériences. Dans l'une d'elles, les participants faisaient tourner une **roue de la fortune** qui, en secret, était truquée pour ne s'arrêter que sur **10** ou **65**. On leur demandait ensuite d'estimer le pourcentage de pays africains membres de l'ONU. Le résultat fut remarquable : les participants ayant vu le nombre **65** ont produit des estimations moyennes **significativement plus élevées** que ceux ayant vu le nombre **10**, alors même que le nombre de la roue était clairement aléatoire et sans lien avec la question.
 
-### 2.2 Participantes
-
-- **Amostra alvo:** N ≈ 10–20 participantes (projeto de pequena escala).
-- Participantes recrutados de forma oportunística (colegas, redes sociais), maiores de idade, com acesso a um navegador moderno.
-
-### 2.3 Materiais
-
-- Página web de fluxo único (single-page application) em **HTML, CSS e JavaScript puros** (vanilla), sem dependências externas.
-- **Roda da Fortuna** animada via SVG/CSS, programada para parar sempre em **10** ou **65**.
-- Backend de coleta: **Firebase Realtime Database** (plano gratuito Spark).
-
-### 2.4 Procedimento
-
-O fluxo do participante é controlado por JavaScript, alternando entre cinco telas:
-
-1. **Consentimento** — explicação breve do estudo, tempo estimado (~3 min) e botão "Aceito e desejo participar".
-2. **Instruções + Roda** — o participante clica em "Girar a roda"; a animação para em 10 ou 65, exibido de forma proeminente.
-3. **Pergunta de comparação** — *"O número de países africanos que são membros da ONU é maior ou menor que [âncora]?"* (botões "Maior"/"Menor").
-4. **Estimativa** — campo numérico para a estimativa final.
-5. **Debriefing** — agradecimento, explicação do objetivo real (efeito de ancoragem) e botão para finalizar (envia os dados).
-
-**Medida dependente:** a estimativa numérica fornecida na etapa 4.
+Ce projet reproduit ce paradigme expérimental en environnement numérique, afin de démontrer qu'une valeur numérique non pertinente peut « ancrer » le jugement d'estimation.
 
 ---
 
-## 3. Resultados
+## 2. Méthode
 
-> ⚠️ **Nota:** os resultados abaixo foram calculados com os **dados de exemplo** fornecidos em `analysis/dados_exemplo.csv` (N = 20), que servem para demonstrar o fluxo de análise. Ao coletar dados reais, substitua o arquivo e rode novamente o script.
+### 2.1 Plan expérimental
 
-### 3.1 Estatísticas descritivas
+- **Plan :** inter-sujets (between-subjects), avec **deux conditions** :
+  - **Condition ancre haute** — la roue s'arrête sur **65** ;
+  - **Condition ancre basse** — la roue s'arrête sur **10**.
+- Chaque participant est **affecté aléatoirement** à une seule condition au chargement de la page (`Math.random() < 0.5`).
 
-| Condição          | n  | Média | Desvio-padrão | Mediana | Mín. | Máx. |
-|-------------------|----|-------|---------------|---------|------|------|
-| Âncora alta (65)  | 10 | 51.0  | 8.12          | 51.0    | 38   | 63   |
-| Âncora baixa (10) | 10 | 15.5  | 3.89          | 15.5    | 10   | 22   |
+### 2.2 Participants
 
-A média de estimativas do grupo de âncora alta (51.0) foi mais de **três vezes maior** que a do grupo de âncora baixa (15.5).
+- **Échantillon cible :** N ≈ 10–20 participants (projet à petite échelle).
+- Participants recrutés de manière opportuniste (camarades, réseaux sociaux), majeurs, disposant d'un navigateur moderne.
 
-### 3.2 Teste estatístico
+### 2.3 Matériel
 
-- **Teste de normalidade (Shapiro-Wilk):** nenhum grupo violou a suposição de normalidade (p > 0.05).
-- **Teste t de Welch (amostras independentes):** `t(12.9) = 12.46, p < 0.001`.
-- **Mann-Whitney U (alternativa não paramétrica):** `U = 100.0, p = 0.0002`.
-- **Tamanho do efeito (Cohen's d):** `d = 5.57` (efeito muito grande).
+- Page web en flux unique (single-page application) en **HTML, CSS et JavaScript purs** (vanilla), sans dépendances externes.
+- **Roue de la fortune** animée en SVG/CSS, programmée pour s'arrêter toujours sur **10** ou **65**.
+- Backend de collecte : **Firebase Realtime Database** (plan gratuit Spark).
+- Interface trilingue (français, anglais, portugais).
 
-### 3.3 Gráfico
+### 2.4 Procédure
 
-![Boxplot comparando as estimativas por condição](analysis/boxplot.png)
+Le déroulement du participant est contrôlé par JavaScript, qui alterne entre cinq écrans :
 
-O boxplot mostra claramente a separação entre os dois grupos, com o grupo de âncora alta concentrado em valores próximos a 65 e o de âncora baixa em valores próximos a 10.
+1. **Consentement** — brève explication de l'étude, durée estimée (~3 min) et bouton « J'accepte et souhaite participer ».
+2. **Instructions + Roue** — le participant clique sur « Faire tourner la roue » ; l'animation s'arrête sur 10 ou 65, affiché de façon proéminente.
+3. **Question de comparaison** — *« Le nombre de pays africains membres de l'ONU est-il supérieur ou inférieur à [ancre] ? »* (boutons « Supérieur »/« Inférieur »).
+4. **Estimation** — champ numérique pour l'estimation finale.
+5. **Débriefing** — remerciement, explication de l'objectif réel (effet d'ancrage) et bouton pour terminer (envoie les données).
 
----
-
-## 4. Discussão
-
-Os resultados são consistentes com a hipótese do efeito de ancoragem: o grupo exposto à âncora **alta** (65) produziu estimativas significativamente maiores do que o grupo exposto à âncora **baixa** (10), com um tamanho de efeito muito grande. Isso replica, em ambiente digital, o achado clássico de Tversky e Kahneman (1974).
-
-O valor real de países africanos membros da ONU é **54**. Curiosamente, mesmo a média do grupo "alto" (51.0) ficou próxima do valor real, enquanto o grupo "baixo" foi fortemente puxado para baixo pela âncora de 10 — evidenciando que a âncora baixa "puxou" as estimativas para valores implausivelmente pequenos.
-
-### Limitações
-
-- **Amostra pequena** (N ≈ 10–20): reduz o poder estatístico e a generalização dos resultados.
-- **Amostra de conveniência:** participantes podem não ser representativos da população geral.
-- **Ambiente não controlado:** diferente do laboratório original, os participantes realizam a tarefa em condições variadas (distrações, dispositivos, etc.).
-- **Possível conhecimento prévio:** alguns participantes podem já conhecer o efeito de ancoragem ou o número real de países africanos na ONU.
-
-### Conclusão
-
-Apesar das limitações, o experimento demonstra de forma clara e reproduzível o efeito de ancoragem: um número arbitrário, apresentado como resultado de uma "roda da fortuna", influenciou de maneira substancial as estimativas numéricas dos participantes.
+**Variable dépendante :** l'estimation numérique fournie à l'étape 4.
 
 ---
 
-## 5. Como reproduzir
+## 3. Résultats
 
-### 5.1 Configurar o Firebase (coleta de dados)
+> ⚠️ **Note :** les résultats ci-dessous ont été calculés avec les **données d'exemple** fournies dans `analysis/dados_exemplo.csv` (N = 20), qui servent à démontrer le flux d'analyse. Une fois les données réelles collectées, remplacez le fichier et relancez le script.
 
-1. Acesse [console.firebase.google.com](https://console.firebase.google.com) e crie um projeto (plano Spark, gratuito).
-2. No menu **Build → Realtime Database**, clique em **Create Database** e escolha uma região (ex.: Europa).
-3. Na aba **Rules**, cole o conteúdo de `firebase.rules` (permissão apenas de escrita):
+### 3.1 Statistiques descriptives
+
+| Condition          | n  | Moyenne | Écart-type | Médiane | Min. | Max. |
+|--------------------|----|---------|------------|---------|------|------|
+| Ancre haute (65)   | 10 | 51,0    | 8,12       | 51,0    | 38   | 63   |
+| Ancre basse (10)   | 10 | 15,5    | 3,89       | 15,5    | 10   | 22   |
+
+La moyenne des estimations du groupe d'ancre haute (51,0) a été plus de **trois fois supérieure** à celle du groupe d'ancre basse (15,5).
+
+### 3.2 Test statistique
+
+- **Test de normalité (Shapiro-Wilk) :** aucun groupe n'a violé l'hypothèse de normalité (p > 0,05).
+- **Test t de Welch (échantillons indépendants) :** `t(12,9) = 12,46, p < 0,001`.
+- **Mann-Whitney U (alternative non paramétrique) :** `U = 100,0, p = 0,0002`.
+- **Taille d'effet (d de Cohen) :** `d = 5,57` (effet très important).
+
+### 3.3 Graphique
+
+![Boxplot comparant les estimations par condition](analysis/boxplot.png)
+
+Le boxplot montre clairement la séparation entre les deux groupes : le groupe d'ancre haute se concentre près de 65 et celui d'ancre basse près de 10.
+
+---
+
+## 4. Discussion
+
+Les résultats sont cohérents avec l'hypothèse de l'effet d'ancrage : le groupe exposé à l'ancre **haute** (65) a produit des estimations significativement plus élevées que le groupe exposé à l'ancre **basse** (10), avec une taille d'effet très importante. Cela réplique, en environnement numérique, le résultat classique de Tversky et Kahneman (1974).
+
+Le nombre réel de pays africains membres de l'ONU est **54**. Il est intéressant de noter que même la moyenne du groupe « haut » (51,0) est restée proche de la valeur réelle, tandis que le groupe « bas » a été fortement tiré vers le bas par l'ancre de 10 — ce qui montre que l'ancre basse a « attiré » les estimations vers des valeurs peu plausibles.
+
+### Limites
+
+- **Échantillon réduit** (N ≈ 10–20) : réduit la puissance statistique et la généralisation des résultats.
+- **Échantillon de convenance :** les participants peuvent ne pas être représentatifs de la population générale.
+- **Environnement non contrôlé :** contrairement au laboratoire d'origine, les participants réalisent la tâche dans des conditions variées (distractions, appareils, etc.).
+- **Connaissance préalable possible :** certains participants peuvent déjà connaître l'effet d'ancrage ou le nombre réel de pays africains à l'ONU.
+
+### Conclusion
+
+Malgré ses limites, l'expérience démontre de façon claire et reproductible l'effet d'ancrage : un nombre arbitraire, présenté comme le résultat d'une « roue de la fortune », a influencé de manière substantielle les estimations numériques des participants.
+
+---
+
+## 5. Comment reproduire
+
+### 5.1 Configurer Firebase (collecte des données)
+
+1. Accédez à [console.firebase.google.com](https://console.firebase.google.com) et créez un projet (plan Spark, gratuit).
+2. Dans le menu **Build → Realtime Database**, cliquez sur **Create Database** et choisissez une région (ex. : Europe).
+3. Dans l'onglet **Rules**, collez le contenu de `firebase.rules` (autorisation d'écriture uniquement) :
    ```json
    {
      "rules": {
@@ -114,82 +117,82 @@ Apesar das limitações, o experimento demonstra de forma clara e reproduzível 
      }
    }
    ```
-   Isso permite que o site **grave** dados, mas **impede leitura pública**.
-4. Copie a **URL do banco** (formato `https://SEU-PROJETO-default-rtdb.firebaseio.com/`).
-5. No arquivo `script.js`, substitua o placeholder:
+   Cela permet au site d'**écrire** des données, mais **empêche la lecture publique**.
+4. Copiez l'**URL de la base** (format `https://VOTRE-PROJET-default-rtdb.firebaseio.com/`).
+5. Dans le fichier `script.js`, remplacez le placeholder :
    ```js
-   const FIREBASE_URL = "https://SEU-PROJETO-default-rtdb.firebaseio.com/";
+   const FIREBASE_URL = "https://VOTRE-PROJET-default-rtdb.firebaseio.com/";
    ```
 
-### 5.2 Publicar no GitHub Pages
+### 5.2 Publier sur GitHub Pages
 
-1. Crie um repositório público no GitHub e envie estes arquivos.
-2. Vá em **Settings → Pages**.
-3. Em **Build and deployment → Source**, selecione **Deploy from a branch**.
-4. Escolha a branch `main` e a pasta `/ (root)`.
-5. Salve e aguarde alguns minutos. O site ficará em:
-   `https://SEU-USUARIO.github.io/NOME-DO-REPO/`
+1. Créez un dépôt public sur GitHub et envoyez ces fichiers.
+2. Allez dans **Settings → Pages**.
+3. Sous **Build and deployment → Source**, sélectionnez **Deploy from a branch**.
+4. Choisissez la branche `main` et le dossier `/ (root)`.
+5. Enregistrez et patientez quelques minutes. Le site sera disponible sur :
+   `https://VOTRE-UTILISATEUR.github.io/NOM-DU-DEPOT/`
 
-### 5.3 Exportar os dados do Firebase
+### 5.3 Exporter les données de Firebase
 
-1. No console do Firebase, vá em **Realtime Database → Data**.
-2. Clique no menu **⋮** no nó raiz e escolha **Export JSON**.
-3. O arquivo exportado terá a estrutura:
+1. Dans la console Firebase, allez dans **Realtime Database → Data**.
+2. Cliquez sur le menu **⋮** du nœud racine et choisissez **Export JSON**.
+3. Le fichier exporté aura la structure :
    ```json
    {
-     "respostas": {
+     "reponses": {
        "-Nx123...": {
-         "condicao": "alta",
-         "ancora": 65,
-         "resposta_comparacao": "menor",
-         "estimativa": 50,
-         "timestamp_inicio": "...",
-         "timestamp_envio": "..."
+         "condition": "haute",
+         "ancre": 65,
+         "reponse_comparaison": "inferieur",
+         "estimation": 50,
+         "timestamp_debut": "...",
+         "timestamp_envoi": "..."
        }
      }
    }
    ```
-4. Converta para CSV (ex.: com `pandas`:
-   `pd.read_json("dados.json").T.to_csv("dados.csv")`), mantendo as colunas
-   `condicao` e `estimativa`.
+4. Convertissez en CSV (ex. avec `pandas` :
+   `pd.read_json("donnees.json").T.to_csv("donnees.csv")`), en conservant les colonnes
+   `condition` et `estimation`.
 
-### 5.4 Rodar a análise
+### 5.4 Lancer l'analyse
 
 ```bash
 cd analysis
-pip install -r ../requirements.txt   # ou: pip install numpy pandas scipy matplotlib
-python analyze.py dados_exemplo.csv  # use seus dados reais no lugar
+pip install -r ../requirements.txt   # ou : pip install numpy pandas scipy matplotlib
+python analyze.py dados_exemplo.csv  # utilisez vos données réelles à la place
 ```
 
-O script imprime estatísticas descritivas, testes de normalidade, o teste t de Welch,
-o Mann-Whitney U, o Cohen's d e salva um boxplot (`boxplot.png`).
+Le script affiche les statistiques descriptives, les tests de normalité, le test t de Welch,
+le Mann-Whitney U, le d de Cohen et enregistre un boxplot (`boxplot.png`).
 
 ---
 
-## 6. Estrutura do repositório
+## 6. Structure du dépôt
 
 ```
 .
-├── index.html              # Estrutura das 5 telas do experimento
-├── style.css               # Estilos + animação da roda
-├── script.js               # Lógica, aleatorização e envio de dados
-├── firebase.rules          # Regras de segurança do Firebase (escrita apenas)
-├── README.md               # Relatório completo + instruções
-├── requirements.txt        # Dependências da análise
+├── index.html              # Structure des 5 écrans de l'expérience
+├── style.css               # Styles + animation de la roue
+├── script.js               # Logique, randomisation, i18n et envoi des données
+├── firebase.rules          # Règles de sécurité Firebase (écriture seule)
+├── README.md               # Rapport complet + instructions
+├── requirements.txt        # Dépendances de l'analyse
 └── analysis/
-    ├── analyze.py          # Script de análise estatística (Python)
-    ├── dados_exemplo.csv   # Dados de demonstração (N = 20)
-    └── boxplot.png         # Gráfico gerado pelo script
+    ├── analyze.py          # Script d'analyse statistique (Python)
+    ├── dados_exemplo.csv   # Données de démonstration (N = 20)
+    └── boxplot.png         # Graphique généré par le script
 ```
 
 ---
 
-## 7. Referências
+## 7. Références
 
 Tversky, A., & Kahneman, D. (1974). *Judgment under Uncertainty: Heuristics and Biases.* Science, 185(4157), 1124–1131.
 
 ---
 
-## Licença
+## Licence
 
-MIT — uso livre para fins acadêmicos.
+MIT — utilisation libre à des fins académiques.
