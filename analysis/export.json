@@ -1,0 +1,1180 @@
+{
+  "estatisticas": [
+    null,
+    {
+      "n": 5,
+      "soma": 335
+    },
+    {
+      "n": 5,
+      "soma": 97
+    },
+    {
+      "n": 5,
+      "soma": 240
+    },
+    {
+      "n": 5,
+      "soma": 257
+    },
+    {
+      "n": 5,
+      "soma": 120
+    },
+    {
+      "n": 5,
+      "soma": 270
+    },
+    {
+      "n": 5,
+      "soma": 133
+    },
+    {
+      "n": 5,
+      "soma": 211
+    },
+    {
+      "n": 5,
+      "soma": 173
+    },
+    {
+      "n": 5,
+      "soma": 31
+    },
+    {
+      "n": 5,
+      "soma": 85
+    },
+    {
+      "n": 5,
+      "soma": 112
+    },
+    {
+      "n": 5,
+      "soma": 81
+    }
+  ],
+  "participants": {
+    "-P8A36xs-CI_ADZiYwzm": {
+      "langue": "pt",
+      "n_questions": 13,
+      "nickname": "Ricky",
+      "participant_id": "Pmxbqr0b8xmj73a",
+      "reponses": [
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 20,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 7,
+          "question_id": 11,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 13042
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 20,
+          "question_id": 7,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 10006
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "linguistique",
+          "estimation": 10,
+          "question_id": 9,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 5178
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 65,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 30,
+          "question_id": 1,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 19323
+        },
+        {
+          "ancre_affichee": 60,
+          "ancre_basse": 10,
+          "ancre_haute": 60,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 30,
+          "question_id": 8,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 9723
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "haute",
+          "dominio": "environnement",
+          "estimation": 8,
+          "question_id": 10,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 10309
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 25,
+          "ancre_haute": 75,
+          "condition": "basse",
+          "dominio": "biologie",
+          "estimation": 60,
+          "question_id": 6,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 14075
+        },
+        {
+          "ancre_affichee": 70,
+          "ancre_basse": 15,
+          "ancre_haute": 70,
+          "condition": "haute",
+          "dominio": "technologie",
+          "estimation": 40,
+          "question_id": 4,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 8426
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 30,
+          "ancre_haute": 80,
+          "condition": "basse",
+          "dominio": "demographie",
+          "estimation": 85,
+          "question_id": 3,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 7759
+        },
+        {
+          "ancre_affichee": 70,
+          "ancre_basse": 10,
+          "ancre_haute": 70,
+          "condition": "haute",
+          "dominio": "geopolitique",
+          "estimation": 30,
+          "question_id": 2,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 7294
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "basse",
+          "dominio": "sport",
+          "estimation": 13,
+          "question_id": 12,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 9206
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "biologie",
+          "estimation": 20,
+          "question_id": 13,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 10479
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 50,
+          "condition": "basse",
+          "dominio": "energie",
+          "estimation": 20,
+          "question_id": 5,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 9177
+        }
+      ],
+      "score": 72,
+      "tempo_total_ms": 216690,
+      "timestamp_debut": "2026-12-06T11:11:25.268Z",
+      "timestamp_envoi": "2026-12-06T11:15:01.958Z"
+    },
+    "-P8AA9dSzhPDoz1vw8bZ": {
+      "langue": "fr",
+      "n_questions": 13,
+      "nickname": "Ricky",
+      "participant_id": "Pmxbrv498rn66mx",
+      "reponses": [
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "basse",
+          "dominio": "environnement",
+          "estimation": 9,
+          "question_id": 10,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 13974
+        },
+        {
+          "ancre_affichee": 20,
+          "ancre_basse": 5,
+          "ancre_haute": 20,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 11,
+          "question_id": 11,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 10523
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 50,
+          "condition": "basse",
+          "dominio": "energie",
+          "estimation": 20,
+          "question_id": 5,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 8470
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "haute",
+          "dominio": "sport",
+          "estimation": 13,
+          "question_id": 12,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 6216
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 65,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 23,
+          "question_id": 1,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 2993
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 20,
+          "question_id": 7,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 6992
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "basse",
+          "dominio": "biologie",
+          "estimation": 20,
+          "question_id": 13,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 16667
+        },
+        {
+          "ancre_affichee": 60,
+          "ancre_basse": 10,
+          "ancre_haute": 60,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 30,
+          "question_id": 8,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 8496
+        },
+        {
+          "ancre_affichee": 70,
+          "ancre_basse": 15,
+          "ancre_haute": 70,
+          "condition": "haute",
+          "dominio": "technologie",
+          "estimation": 50,
+          "question_id": 4,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 14630
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "linguistique",
+          "estimation": 20,
+          "question_id": 9,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 9246
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 30,
+          "ancre_haute": 80,
+          "condition": "basse",
+          "dominio": "demographie",
+          "estimation": 85,
+          "question_id": 3,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 5967
+        },
+        {
+          "ancre_affichee": 75,
+          "ancre_basse": 25,
+          "ancre_haute": 75,
+          "condition": "haute",
+          "dominio": "biologie",
+          "estimation": 80,
+          "question_id": 6,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 7203
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 70,
+          "condition": "basse",
+          "dominio": "geopolitique",
+          "estimation": 30,
+          "question_id": 2,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 10089
+        }
+      ],
+      "score": 82,
+      "tempo_total_ms": 190345,
+      "timestamp_debut": "2026-12-06T11:42:36.620Z",
+      "timestamp_envoi": "2026-12-06T11:45:46.965Z"
+    },
+    "-P8ACwqyTGtkIdAjZNtV": {
+      "langue": "fr",
+      "n_questions": 13,
+      "nickname": "Ricky",
+      "participant_id": "Pmxbsbdsp4iuygj",
+      "reponses": [
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "basse",
+          "dominio": "biologie",
+          "estimation": 6,
+          "question_id": 13,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 7053
+        },
+        {
+          "ancre_affichee": 50,
+          "ancre_basse": 10,
+          "ancre_haute": 50,
+          "condition": "haute",
+          "dominio": "energie",
+          "estimation": 3,
+          "question_id": 5,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 2576
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "haute",
+          "dominio": "sport",
+          "estimation": 3,
+          "question_id": 12,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 2629
+        },
+        {
+          "ancre_affichee": 60,
+          "ancre_basse": 10,
+          "ancre_haute": 60,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 34,
+          "question_id": 8,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 2794
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 65,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 89,
+          "question_id": 1,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 2488
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "linguistique",
+          "estimation": 90,
+          "question_id": 9,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 5447
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "basse",
+          "dominio": "environnement",
+          "estimation": 1,
+          "question_id": 10,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 3381
+        },
+        {
+          "ancre_affichee": 75,
+          "ancre_basse": 25,
+          "ancre_haute": 75,
+          "condition": "haute",
+          "dominio": "biologie",
+          "estimation": 80,
+          "question_id": 6,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 22953
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 30,
+          "ancre_haute": 80,
+          "condition": "basse",
+          "dominio": "demographie",
+          "estimation": 80,
+          "question_id": 3,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 45331
+        },
+        {
+          "ancre_affichee": 20,
+          "ancre_basse": 5,
+          "ancre_haute": 20,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 44,
+          "question_id": 11,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 3110
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 70,
+          "condition": "basse",
+          "dominio": "geopolitique",
+          "estimation": 2,
+          "question_id": 2,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 2195
+        },
+        {
+          "ancre_affichee": 70,
+          "ancre_basse": 15,
+          "ancre_haute": 70,
+          "condition": "haute",
+          "dominio": "technologie",
+          "estimation": 2,
+          "question_id": 4,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 1758
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 90,
+          "question_id": 7,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 4771
+        }
+      ],
+      "score": 31,
+      "tempo_total_ms": 162424,
+      "timestamp_debut": "2026-12-06T11:55:15.481Z",
+      "timestamp_envoi": "2026-12-06T11:57:57.905Z"
+    },
+    "-P8Aq9XMBE-GZLXXFQls": {
+      "langue": "pt",
+      "n_questions": 13,
+      "nickname": "Ricky",
+      "participant_id": "Pmxbykmztlj7m1b",
+      "reponses": [
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 25,
+          "ancre_haute": 75,
+          "condition": "basse",
+          "dominio": "biologie",
+          "estimation": 55,
+          "question_id": 6,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 9883
+        },
+        {
+          "ancre_affichee": 65,
+          "ancre_basse": 10,
+          "ancre_haute": 65,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 66,
+          "question_id": 1,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 9822
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "linguistique",
+          "estimation": 13,
+          "question_id": 9,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 11855
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 30,
+          "ancre_haute": 80,
+          "condition": "basse",
+          "dominio": "demographie",
+          "estimation": 60,
+          "question_id": 3,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 10896
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "haute",
+          "dominio": "sport",
+          "estimation": 24,
+          "question_id": 12,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 9409
+        },
+        {
+          "ancre_affichee": 15,
+          "ancre_basse": 15,
+          "ancre_haute": 70,
+          "condition": "basse",
+          "dominio": "technologie",
+          "estimation": 75,
+          "question_id": 4,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 7657
+        },
+        {
+          "ancre_affichee": 20,
+          "ancre_basse": 5,
+          "ancre_haute": 20,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 22,
+          "question_id": 11,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 17809
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 70,
+          "condition": "basse",
+          "dominio": "geopolitique",
+          "estimation": 5,
+          "question_id": 2,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 20279
+        },
+        {
+          "ancre_affichee": 60,
+          "ancre_basse": 10,
+          "ancre_haute": 60,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 75,
+          "question_id": 8,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 9169
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "biologie",
+          "estimation": 12,
+          "question_id": 13,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 6498
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 8,
+          "question_id": 7,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 6503
+        },
+        {
+          "ancre_affichee": 50,
+          "ancre_basse": 10,
+          "ancre_haute": 50,
+          "condition": "haute",
+          "dominio": "energie",
+          "estimation": 22,
+          "question_id": 5,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 6671
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "basse",
+          "dominio": "environnement",
+          "estimation": 1,
+          "question_id": 10,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 5877
+        }
+      ],
+      "score": 48,
+      "tempo_total_ms": 194578,
+      "timestamp_debut": "2026-12-06T14:50:25.001Z",
+      "timestamp_envoi": "2026-12-06T14:53:39.579Z"
+    },
+    "-P8AqMt-fa2DN3U2nh4j": {
+      "langue": "pt",
+      "n_questions": 13,
+      "nickname": "Alexandre",
+      "participant_id": "Pmxbyi71vv56sgh",
+      "reponses": [
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 20,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 4,
+          "question_id": 11,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 23350
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "haute",
+          "dominio": "sport",
+          "estimation": 24,
+          "question_id": 12,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 26875
+        },
+        {
+          "ancre_affichee": 70,
+          "ancre_basse": 15,
+          "ancre_haute": 70,
+          "condition": "haute",
+          "dominio": "technologie",
+          "estimation": 75,
+          "question_id": 4,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 9640
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "basse",
+          "dominio": "environnement",
+          "estimation": 3,
+          "question_id": 10,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 25957
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "biologie",
+          "estimation": 50,
+          "question_id": 13,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 22892
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 30,
+          "ancre_haute": 80,
+          "condition": "basse",
+          "dominio": "demographie",
+          "estimation": 15,
+          "question_id": 3,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 27060
+        },
+        {
+          "ancre_affichee": 65,
+          "ancre_basse": 10,
+          "ancre_haute": 65,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 60,
+          "question_id": 1,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 12131
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "linguistique",
+          "estimation": 40,
+          "question_id": 9,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 10727
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 50,
+          "condition": "basse",
+          "dominio": "energie",
+          "estimation": 25,
+          "question_id": 5,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 10724
+        },
+        {
+          "ancre_affichee": 60,
+          "ancre_basse": 10,
+          "ancre_haute": 60,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 62,
+          "question_id": 8,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 18436
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 15,
+          "question_id": 7,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 18847
+        },
+        {
+          "ancre_affichee": 75,
+          "ancre_basse": 25,
+          "ancre_haute": 75,
+          "condition": "haute",
+          "dominio": "biologie",
+          "estimation": 65,
+          "question_id": 6,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 7828
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 70,
+          "condition": "basse",
+          "dominio": "geopolitique",
+          "estimation": 15,
+          "question_id": 2,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 7813
+        }
+      ],
+      "score": 48,
+      "tempo_total_ms": 365060,
+      "timestamp_debut": "2026-12-06T14:48:31.027Z",
+      "timestamp_envoi": "2026-12-06T14:54:36.087Z"
+    },
+    "-P8Ar9ysTzTFCVfbRF5M": {
+      "langue": "pt",
+      "n_questions": 13,
+      "nickname": "FilhoDoFaé",
+      "participant_id": "Pmxbyolywmcwmj3",
+      "reponses": [
+        {
+          "ancre_affichee": 15,
+          "ancre_basse": 15,
+          "ancre_haute": 70,
+          "condition": "basse",
+          "dominio": "technologie",
+          "estimation": 20,
+          "question_id": 4,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 11189
+        },
+        {
+          "ancre_affichee": 50,
+          "ancre_basse": 10,
+          "ancre_haute": 50,
+          "condition": "haute",
+          "dominio": "energie",
+          "estimation": 30,
+          "question_id": 5,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 8861
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "basse",
+          "dominio": "biologie",
+          "estimation": 10,
+          "question_id": 13,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 12443
+        },
+        {
+          "ancre_affichee": 70,
+          "ancre_basse": 10,
+          "ancre_haute": 70,
+          "condition": "haute",
+          "dominio": "geopolitique",
+          "estimation": 50,
+          "question_id": 2,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 9651
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 30,
+          "ancre_haute": 80,
+          "condition": "basse",
+          "dominio": "demographie",
+          "estimation": 60,
+          "question_id": 3,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 7586
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 10,
+          "question_id": 7,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 20145
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 25,
+          "ancre_haute": 75,
+          "condition": "basse",
+          "dominio": "biologie",
+          "estimation": 30,
+          "question_id": 6,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 11979
+        },
+        {
+          "ancre_affichee": 60,
+          "ancre_basse": 10,
+          "ancre_haute": 60,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 10,
+          "question_id": 8,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 9042
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "basse",
+          "dominio": "linguistique",
+          "estimation": 15,
+          "question_id": 9,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 11009
+        },
+        {
+          "ancre_affichee": 65,
+          "ancre_basse": 10,
+          "ancre_haute": 65,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 50,
+          "question_id": 1,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 20837
+        },
+        {
+          "ancre_affichee": 20,
+          "ancre_basse": 5,
+          "ancre_haute": 20,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 7,
+          "question_id": 11,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 9348
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "haute",
+          "dominio": "sport",
+          "estimation": 29,
+          "question_id": 12,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 11693
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "basse",
+          "dominio": "environnement",
+          "estimation": 6,
+          "question_id": 10,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 8283
+        }
+      ],
+      "score": 59,
+      "tempo_total_ms": 274022,
+      "timestamp_debut": "2026-12-06T14:53:30.296Z",
+      "timestamp_envoi": "2026-12-06T14:58:04.318Z"
+    },
+    "-P8AsHWZbwMnoh4yCS3l": {
+      "langue": "pt",
+      "n_questions": 13,
+      "nickname": "Henrique",
+      "participant_id": "Pmxbyuf74dtcjw0",
+      "reponses": [
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 10,
+          "question_id": 7,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 15068
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 25,
+          "ancre_haute": 75,
+          "condition": "basse",
+          "dominio": "biologie",
+          "estimation": 40,
+          "question_id": 6,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 13630
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "haute",
+          "dominio": "environnement",
+          "estimation": 20,
+          "question_id": 10,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 9248
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 30,
+          "condition": "basse",
+          "dominio": "sport",
+          "estimation": 32,
+          "question_id": 12,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 32579
+        },
+        {
+          "ancre_affichee": 70,
+          "ancre_basse": 15,
+          "ancre_haute": 70,
+          "condition": "haute",
+          "dominio": "technologie",
+          "estimation": 85,
+          "question_id": 4,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 14031
+        },
+        {
+          "ancre_affichee": 30,
+          "ancre_basse": 30,
+          "ancre_haute": 80,
+          "condition": "basse",
+          "dominio": "demographie",
+          "estimation": 25,
+          "question_id": 3,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 15788
+        },
+        {
+          "ancre_affichee": 50,
+          "ancre_basse": 10,
+          "ancre_haute": 50,
+          "condition": "haute",
+          "dominio": "energie",
+          "estimation": 40,
+          "question_id": 5,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 9137
+        },
+        {
+          "ancre_affichee": 5,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "basse",
+          "dominio": "biologie",
+          "estimation": 3,
+          "question_id": 13,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 18827
+        },
+        {
+          "ancre_affichee": 25,
+          "ancre_basse": 5,
+          "ancre_haute": 25,
+          "condition": "haute",
+          "dominio": "linguistique",
+          "estimation": 15,
+          "question_id": 9,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 7123
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 60,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 30,
+          "question_id": 8,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 9240
+        },
+        {
+          "ancre_affichee": 20,
+          "ancre_basse": 5,
+          "ancre_haute": 20,
+          "condition": "haute",
+          "dominio": "geographie",
+          "estimation": 8,
+          "question_id": 11,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 10659
+        },
+        {
+          "ancre_affichee": 70,
+          "ancre_basse": 10,
+          "ancre_haute": 70,
+          "condition": "haute",
+          "dominio": "geopolitique",
+          "estimation": 25,
+          "question_id": 2,
+          "reponse_comparaison": "inferieur",
+          "temps_ms": 18781
+        },
+        {
+          "ancre_affichee": 10,
+          "ancre_basse": 10,
+          "ancre_haute": 65,
+          "condition": "basse",
+          "dominio": "geographie",
+          "estimation": 70,
+          "question_id": 1,
+          "reponse_comparaison": "superieur",
+          "temps_ms": 14496
+        }
+      ],
+      "score": 49,
+      "tempo_total_ms": 295093,
+      "timestamp_debut": "2026-12-06T14:58:01.456Z",
+      "timestamp_envoi": "2026-12-06T15:02:56.549Z"
+    }
+  },
+  "placar": {
+    "-P8Aq9Ya9CYgyjrrN9uX": {
+      "nickname": "Ricky",
+      "participant_id": "Pmxbykmztlj7m1b",
+      "score": 48,
+      "timestamp": "2026-12-06T14:53:40.148Z"
+    },
+    "-P8AqMurUPG3zdeWHbuW": {
+      "nickname": "Alexandre",
+      "participant_id": "Pmxbyi71vv56sgh",
+      "score": 48,
+      "timestamp": "2026-12-06T14:54:36.223Z"
+    },
+    "-P8ArA0Df9OySl4Kt6y7": {
+      "nickname": "FilhoDoFaé",
+      "participant_id": "Pmxbyolywmcwmj3",
+      "score": 59,
+      "timestamp": "2026-12-06T14:58:04.507Z"
+    },
+    "-P8AsHXeWI9KfZQkXvyi": {
+      "nickname": "Henrique",
+      "participant_id": "Pmxbyuf74dtcjw0",
+      "score": 49,
+      "timestamp": "2026-12-06T15:02:56.799Z"
+    }
+  },
+  "reponses": {
+    "-P89rB4J7zBA9fr9P_NI": {
+      "ancre": 10,
+      "condition": "basse",
+      "estimation": 25,
+      "reponse_comparaison": "superieur",
+      "timestamp_debut": "2026-12-06T10:16:47.571Z",
+      "timestamp_envoi": "2026-12-06T10:18:31.027Z"
+    }
+  }
+}
