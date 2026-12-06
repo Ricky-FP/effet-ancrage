@@ -88,9 +88,6 @@
       <!-- Sub-passo 1: roda -->
       <div id="passo-roda">
         <h1 data-i18n="wheel.title">Faites tourner la roue</h1>
-        <div class="card">
-          <p data-i18n="wheel.instruction">Cliquez sur le bouton pour faire tourner la roue de la fortune.</p>
-        </div>
         <div class="roda-wrapper">
           <div class="ponteiro" aria-hidden="true">▼</div>
           <svg id="roda" viewBox="0 0 300 300" role="img" aria-label="Roue de la fortune">
@@ -100,7 +97,7 @@
           </svg>
         </div>
         <div id="resultado-roda" class="resultado-roda oculto" aria-live="polite">
-          <span data-i18n="wheel.result">La roue s'est arrêtée sur :</span> <span id="valor-ancora"></span>
+          <span id="valor-ancora"></span>
         </div>
         <div class="acoes">
           <button id="btn-girar" class="btn btn-primario btn-grande" data-i18n="wheel.spin">Faire tourner la roue</button>
