@@ -10,7 +10,7 @@
  * CONFIGURATION — REMPLACEZ par l'URL de votre Firebase RTDB
  * Format : "https://VOTRE-PROJET-default-rtdb.firebaseio.com/"
  * ---------------------------------------------------------- */
-const FIREBASE_URL = "https://SEU-PROJET-default-rtdb.firebaseio.com/";
+const FIREBASE_URL = "https://effet-ancrage-default-rtdb.europe-west1.firebasedatabase.app/";
 
 /* ------------------------------------------------------------
  * ÉTAT DE LA SESSION
