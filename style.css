@@ -380,7 +380,7 @@ h1 {
 /* ===== Roda da Fortuna ===== */
 .roda-wrapper {
   position: relative;
-  width: min(230px, 62vw);
+  width: min(300px, 82vw);
   margin: 0 auto 1rem;
 }
 
@@ -415,7 +415,7 @@ h1 {
 }
 
 .resultado-roda span {
-  font-size: 2.6rem;
+  font-size: 1.8rem;
   font-weight: 800;
   color: var(--cor-ancora);
 }
