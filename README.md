@@ -2,9 +2,13 @@
 
 **Auteur :** Ricardo Pineiro
 
-Une expérience cognitive en ligne complète et gamifiée sur l'**effet d'ancrage**, basée sur l'étude classique de Tversky et Kahneman (1974). L'expérience est exécutée sur un site statique (GitHub Pages) et collecte automatiquement les données des participants dans un backend gratuit (Firebase Realtime Database).
+Une expérience cognitive en ligne complète et **gamifiée** sur l'**effet d'ancrage**, basée sur l'étude classique de Tversky et Kahneman (1974). L'expérience tourne sur un site statique (GitHub Pages) et collecte automatiquement les données dans un backend gratuit (Firebase Realtime Database).
 
-L'interface est disponible en **trois langues** — **français** (par défaut), **anglais** et **portugais** — sélectionnables dès la première page.
+**Fonctionnalités :**
+- 🌍 Thème géographie / jeu : écran d'accueil chaleureux, **pseudo** au début, barre de progression.
+- 🎡 **Roue de la fortune** (segments de 5 à 100) qui n'affiche que les deux ancres possibles de chaque question.
+- 🏆 **Statistiques** du joueur et **classement** (top 5 + position) à la fin.
+- 🌐 Interface en **3 langues** : français (défaut), anglais, portugais.
 
 > 🔗 **Lien de l'expérience publiée :** `https://Ricky-FP.github.io/effet-ancrage/`
 
@@ -14,9 +18,9 @@ L'interface est disponible en **trois langues** — **français** (par défaut),
 
 L'**effet d'ancrage** est un biais cognitif selon lequel l'estimation numérique d'une personne est systématiquement influencée par une valeur initiale arbitraire — l'« ancre » — même lorsque cette valeur est connue pour être aléatoire ou sans rapport avec la question posée.
 
-Tversky et Kahneman (1974) ont démontré ce phénomène dans une série d'expériences. Dans l'une d'elles, les participants faisaient tourner une **roue de la fortune** qui, en secret, était truquée pour ne s'arrêter que sur **10** ou **65**. On leur demandait ensuite d'estimer le pourcentage de pays africains membres de l'ONU. Le résultat fut remarquable : les participants ayant vu le nombre **65** ont produit des estimations moyennes **significativement plus élevées** que ceux ayant vu le nombre **10**, alors même que le nombre de la roue était clairement aléatoire et sans lien avec la question.
+Tversky et Kahneman (1974) ont démontré ce phénomène dans une série d'expériences. Dans l'une d'elles, les participants faisaient tourner une **roue de la fortune** truquée pour ne s'arrêter que sur **10** ou **65**, puis devaient estimer le pourcentage de pays africains membres de l'ONU. Les participants ayant vu **65** ont produit des estimations moyennes **significativement plus élevées** que ceux ayant vu **10**, alors que le nombre était clairement aléatoire.
 
-Ce projet reproduit ce paradigme dans un format étendu et ludique : **14 questions** variées (géographie, science, sport, économie), chacune avec ses **deux ancres possibles**.
+Ce projet reproduit ce paradigme dans un format étendu et ludique : **13 questions** variées, chacune avec **deux ancres possibles**.
 
 ---
 
@@ -24,40 +28,37 @@ Ce projet reproduit ce paradigme dans un format étendu et ludique : **14 questi
 
 ### 2.1 Plan expérimental
 
-- **Plan :** **intra-sujets** (within-subjects). Chaque participant répond aux **14 questions**.
-- **Manipulation :** pour chaque question, la roue s'arrête au hasard sur **l'une de deux ancres** :
-  - **Ancre basse** (valeur plus petite) ;
-  - **Ancre haute** (valeur plus grande).
-- L'affectation basse/haute est **aléatoire et indépendante** à chaque question (50/50).
+- **Plan :** **intra-sujets** (within-subjects). Chaque participant répond aux **13 questions**.
+- **Manipulation :** pour chaque question, la roue s'arrête au hasard sur **l'une de deux ancres** (basse ou haute).
+- **Équilibrage :** la séquence basse/haute est générée de façon **équilibrée** (6 basses / 7 hautes) **sans deux ancres basses consécutives**.
 
 ### 2.2 Participants
 
-- **Échantillon cible :** N ≈ 10–20 participants.
-- Recrutement opportuniste (camarades, réseaux sociaux), majeurs, disposant d'un navigateur moderne.
+- **Échantillon cible :** N ≈ 10–20 participants, recrutés de manière opportuniste.
 
 ### 2.3 Matériel
 
-- Page web en flux unique (single-page application) en **HTML, CSS et JavaScript purs** (vanilla), sans dépendances externes.
-- **Roue de la fortune** animée en SVG/CSS, reconstruite à chaque question avec ses deux ancres.
-- Thème visuel **géographie / gamifié** : écran d'accueil chaleureux, barre de progression, chronomètre (≈ 30 s/question).
-- Backend de collecte : **Firebase Realtime Database** (plan gratuit Spark).
+- Page web single-page en **HTML, CSS et JavaScript purs** (vanilla), sans dépendances.
+- **Roue de la fortune** en SVG/CSS : 20 segments (5, 10, 15… 100) ; seules les **deux ancres** de la question sont affichées.
+- **Pseudo** demandé au début (anonyme), **statistiques** et **classement** à la fin.
+- Backend : **Firebase Realtime Database** (plan Spark).
 
 ### 2.4 Procédure
 
-1. **Accueil** — écran convivial (« Salut ! Merci beaucoup d'être là pour participer 🙌 ») avec sélecteur de langue.
-2. **Consentement** — explication de l'étude et bouton « J'accepte et souhaite participer ».
+1. **Accueil** — pseudo + sélecteur de langue, bouton « C'est parti ! ».
+2. **Consentement** — explication et acceptation.
 3. **Instructions** — déroulement en 3 étapes.
-4. **14 questions** — pour chacune :
-   1. 🎡 le participant fait tourner la roue (elle s'arrête sur l'ancre basse ou haute) ;
-   2. il répond à la **question de comparaison** (« supérieur ou inférieur à [ancre] ? ») ;
-   3. il donne sa **meilleure estimation** numérique (≈ 30 s).
-5. **Débriefing** — remerciement et explication de l'objectif réel ; envoi des données.
+4. **13 questions** — pour chacune :
+   1. 🎡 faire tourner la roue (elle s'arrête sur l'ancre basse ou haute) ;
+   2. répondre à la **question de comparaison** (« supérieur ou inférieur à [ancre] ? ») ;
+   3. donner sa **meilleure estimation**.
+5. **Débriefing** — révélation « Vous avez été trompé ! », explication du but réel, **statistiques du joueur** et **classement** (top 5).
 
 **Variable dépendante :** l'estimation numérique de chaque question.
 
-### 2.5 Les 14 questions
+### 2.5 Les 13 questions
 
-> 🔒 Les valeurs réelles ne sont **jamais** montrées aux participants ; elles figurent ici pour référence.
+> 🔒 Les valeurs réelles ne sont **jamais** montrées aux participants ; elles servent uniquement au score final.
 
 | # | Question | Ancre basse | Ancre haute |
 |---|----------|-------------|-------------|
@@ -67,44 +68,46 @@ Ce projet reproduit ce paradigme dans un format étendu et ludique : **14 questi
 | 4 | Pourcentage de personnes ayant accès à Internet | 15 | 70 |
 | 5 | Pourcentage d'électricité mondiale d'origine renouvelable | 10 | 50 |
 | 6 | Pourcentage des espèces animales qui sont des insectes | 25 | 75 |
-| 7 | Nombre de pays frontaliers de la Russie | 3 | 25 |
+| 7 | Nombre de pays frontaliers de la Russie | 5 | 25 |
 | 8 | Nombre de pays sans accès à la mer (enclavés) | 10 | 60 |
-| 9 | Nombre de pays ayant l'espagnol comme langue officielle | 3 | 25 |
+| 9 | Nombre de pays ayant l'espagnol comme langue officielle | 5 | 25 |
 | 10 | Pourcentage du plastique jamais produit qui a été recyclé | 5 | 30 |
-| 11 | Nombre de fuseaux horaires en Russie | 3 | 20 |
-| 12 | Nombre de pays membres de l'OPEP (Organisation des pays exportateurs de pétrole) | 3 | 20 |
-| 13 | Pays ayant participé à la première Coupe du Monde FIFA (1930) | 3 | 30 |
-| 14 | Pourcentage d'espèces de plantes comestibles pour l'humain | 5 | 25 |
+| 11 | Nombre de fuseaux horaires en Russie | 5 | 20 |
+| 12 | Pays ayant participé à la première Coupe du Monde FIFA (1930) | 5 | 30 |
+| 13 | Pourcentage d'espèces de plantes comestibles pour l'humain | 5 | 25 |
+
+### 2.6 Score et classement (gamification)
+
+- À la fin, un **score (0–100)** est calculé à partir de la **précision moyenne** des estimations (plus l'estimation est proche de la valeur réelle, plus le score est élevé).
+- Le pseudo et le score sont enregistrés dans un nœud public **`placar`**, affiché en **top 5** avec la position du joueur.
 
 ---
 
 ## 3. Résultats
 
-> ⚠️ **Note :** les résultats ci-dessous ont été calculés avec les **données d'exemple** (`analysis/dados_exemplo.csv`, N = 12, 168 observations), qui servent à démontrer le flux d'analyse. Une fois les données réelles collectées, remplacez le fichier et relancez le script.
+> ⚠️ **Note :** résultats calculés avec les **données d'exemple** (`analysis/dados_exemplo.csv`, N = 12, 156 observations) pour démontrer le flux d'analyse. Remplacez par les données réelles puis relancez.
 
 ### 3.1 Statistiques descriptives
 
 | Condition   | n  | Moyenne | Écart-type | Médiane | Min. | Max. |
 |-------------|----|---------|------------|---------|------|------|
-| Ancre basse | 77 | 25,25   | 18,73      | 15,0    | 7    | 72   |
-| Ancre haute | 91 | 42,68   | 26,09      | 36,0    | 13   | 96   |
+| Ancre basse | 68 | 31,43   | 19,81      | 30,0    | 7    | 69   |
+| Ancre haute | 88 | 39,69   | 24,25      | 34,5    | 13   | 91   |
 
 ### 3.2 Standardisation par question (z-scores)
 
-Comme les questions ont des échelles très différentes (pourcentages, millions, comptages), chaque estimation est **standardisée (z-score) au sein de sa question**. On obtient alors une mesure comparable entre toutes les questions :
+Chaque estimation est **standardisée (z-score) au sein de sa question** pour rendre comparables des questions d'échelles différentes :
 
 | Condition   | z moyen | Écart-type | Médiane |
 |-------------|---------|------------|---------|
-| Ancre basse | −0,97   | 0,44       | −0,90   |
-| Ancre haute | +0,82   | 0,48       | +0,85   |
+| Ancre basse | −1,03   | 0,47       | −1,06   |
+| Ancre haute | +0,80   | 0,40       | +0,79   |
 
 ### 3.3 Test statistique (intra-sujets)
 
-- **Test t apparié** sur les z-scores moyens par participant : `t(11) = 27,78, p < 0,001`.
+- **Test t apparié** sur les z-scores moyens par participant : `t(11) = 26,35, p < 0,001`.
 - **Test de Wilcoxon (apparié)** : `W = 0, p = 0,0005`.
-- **Taille d'effet (d de Cohen apparié)** : `d = 8,02` (effet très important).
-
-Les estimations sont **significativement plus élevées** avec l'ancre haute qu'avec l'ancre basse, à l'intérieur des mêmes participants.
+- **Taille d'effet (d de Cohen apparié)** : `d = 7,61` (effet très important).
 
 ### 3.4 Graphique
 
@@ -114,76 +117,66 @@ Les estimations sont **significativement plus élevées** avec l'ancre haute qu'
 
 ## 4. Discussion
 
-Les résultats sont cohérents avec l'hypothèse de l'effet d'ancrage : pour les mêmes participants, les questions accompagnées d'une ancre **haute** ont produit des estimations significativement plus élevées que celles accompagnées d'une ancre **basse**. L'effet, mesuré sur des estimations standardisées, est de très grande ampleur (d ≈ 8).
+Les résultats sont cohérents avec l'hypothèse de l'effet d'ancrage : pour les mêmes participants, les questions accompagnées d'une ancre **haute** produisent des estimations significativement plus élevées que celles accompagnées d'une ancre **basse**, avec un effet de très grande ampleur.
 
-Le design intra-sujets est ici un atout : chaque participant étant son propre témoin, les différences individuelles (connaissances, tendance à donner des nombres grands ou petits) sont contrôlées, ce qui renforce l'attribution causale à l'ancre.
+Le design intra-sujets est un atout : chaque participant étant son propre témoin, les différences individuelles sont contrôlées, renforçant l'attribution causale à l'ancre.
 
 ### Limites
 
-- **Échantillon réduit** (N ≈ 10–20) : limite la généralisation.
-- **Échantillon de convenance** : non représentatif de la population générale.
+- **Échantillon réduit** (N ≈ 10–20) : généralisation limitée.
+- **Échantillon de convenance** : non représentatif.
 - **Environnement non contrôlé** : distractions, appareils variés.
 - **Connaissance préalable possible** de l'effet d'ancrage ou de certaines réponses.
-- **Ancres parfois proches de la valeur réelle** : certaines questions (ex. insectes ≈ 80 %, ancre haute 75) peuvent réduire la surprise.
 
 ### Conclusion
 
-Malgré ses limites, l'expérience démontre de façon claire et reproductible l'effet d'ancrage : un nombre arbitraire, présenté comme le résultat d'une « roue de la fortune », influence fortement les estimations numériques, même sur des questions variées.
+Malgré ses limites, l'expérience démontre de façon claire et reproductible l'effet d'ancrage : un nombre arbitraire, présenté comme le résultat d'une « roue de la fortune », influence fortement les estimations numériques.
 
 ---
 
 ## 5. Comment reproduire
 
-### 5.1 Configurer Firebase (collecte des données)
+### 5.1 Configurer Firebase
 
-1. Accédez à [console.firebase.google.com](https://console.firebase.google.com) et créez un projet (plan Spark, gratuit).
-2. Dans **Build → Realtime Database**, cliquez sur **Create Database** et choisissez une région.
-3. Dans l'onglet **Rules**, collez le contenu de `firebase.rules` (écriture seule) :
+1. Créez un projet sur [console.firebase.google.com](https://console.firebase.google.com) (plan Spark).
+2. **Build → Realtime Database → Create Database**.
+3. Onglet **Rules** : collez le contenu de `firebase.rules` :
    ```json
-   { "rules": { ".read": false, ".write": true } }
+   {
+     "rules": {
+       "participants": { ".read": false, ".write": true },
+       "placar":       { ".read": true,  ".write": true }
+     }
+   }
    ```
-4. Copiez l'**URL de la base** (format `https://VOTRE-PROJET-default-rtdb.firebasedatabase.app/`).
-5. Dans `script.js`, remplacez le placeholder `FIREBASE_URL`.
+   - `participants` : **écriture seule** (données brutes privées).
+   - `placar` : **lecture + écriture** (pour le classement public).
+4. Copiez l'**URL de la base** et remplacez `FIREBASE_URL` dans `script.js`.
 
 ### 5.2 Publier sur GitHub Pages
 
 1. Créez un dépôt public et envoyez ces fichiers.
-2. **Settings → Pages → Source : Deploy from a branch → branch `main`, dossier `/ (root)`**.
-3. Le site sera sur `https://VOTRE-UTILISATEUR.github.io/NOM-DU-DEPOT/`.
+2. **Settings → Pages → Deploy from a branch → `main`, `/ (root)`**.
+3. Site : `https://VOTRE-UTILISATEUR.github.io/NOM-DU-DEPOT/`.
 
-### 5.3 Exporter les données de Firebase
+### 5.3 Exporter les données
 
-1. Console Firebase → **Realtime Database → Data → ⋮ → Export JSON**.
-2. Structure exportée :
-   ```json
-   {
-     "participants": {
-       "-Nx123...": {
-         "participant_id": "P...",
-         "langue": "fr",
-         "timestamp_debut": "...",
-         "reponses": [
-           { "question_id": 1, "condition": "haute",
-             "ancre_affichee": 65, "estimation": 58 }
-         ]
-       }
-     }
-   }
-   ```
+- Console Firebase → **Realtime Database → Data → ⋮ → Export JSON**.
+- Nœud `participants` : un enregistrement par joueur (avec ses 13 réponses).
+- Nœud `placar` : `{ nickname, score, timestamp }` pour le classement.
 
 ### 5.4 Lancer l'analyse
 
 ```bash
 cd analysis
-pip install -r ../requirements.txt   # numpy pandas scipy matplotlib
-python analyze.py dados_exemplo.csv   # CSV long OU export JSON de Firebase
+pip install -r ../requirements.txt
+python analyze.py dados_exemplo.csv   # CSV long OU export JSON Firebase
 ```
 
-Le script accepte aussi bien le **CSV long** que l'**export JSON** de Firebase.
-Il standardise les estimations par question et exécute un **test t apparié**,
+Le script standardise les estimations par question et exécute un **test t apparié**,
 un **Wilcoxon apparié** et calcule le **d de Cohen apparié**.
 
-### 5.5 (Optionnel) Regénérer les données d'exemple
+### 5.5 Regénérer les données d'exemple
 
 ```bash
 python gerar_dados_exemplo.py
@@ -195,10 +188,10 @@ python gerar_dados_exemplo.py
 
 ```
 .
-├── index.html                  # Écrans : accueil, consentement, instructions, 14 questions, débriefing
+├── index.html                  # Écrans : accueil, consentement, instructions, 13 questions, débriefing
 ├── style.css                   # Thème géographie/gamifié + animation de la roue
-├── script.js                   # Logique, i18n (FR/EN/PT), 14 questions, chronomètre, envoi Firebase
-├── firebase.rules              # Règles de sécurité Firebase (écriture seule)
+├── script.js                   # Logique, i18n (FR/EN/PT), 13 questions, score, classement, envoi Firebase
+├── firebase.rules              # Règles Firebase (participants privé / placar public)
 ├── README.md                   # Rapport complet + instructions
 ├── requirements.txt            # Dépendances de l'analyse
 └── analysis/

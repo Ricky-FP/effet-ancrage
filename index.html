@@ -25,12 +25,19 @@
       </div>
 
       <div class="card">
-        <p data-i18n="welcome.p1">Nous allons explorer ensemble <strong>14 questions</strong> de géographie et de science à travers une petite « roue de la fortune ». Il n'y a pas de bonnes ni de mauvaises réponses : votre première estimation est toujours la meilleure !</p>
+        <p data-i18n="welcome.p1">Nous allons explorer ensemble <strong>13 questions</strong> de géographie et de science à travers une petite « roue de la fortune ». Il n'y a pas de bonnes ni de mauvaises réponses : votre première estimation est toujours la meilleure !</p>
 
         <div class="badges">
-          <span class="badge" data-i18n="welcome.badge.questions">🧭 14 questions</span>
-          <span class="badge" data-i18n="welcome.badge.time">⏱️ ≈ 7 minutes</span>
+          <span class="badge" data-i18n="welcome.badge.questions">🧭 13 questions</span>
+          <span class="badge" data-i18n="welcome.badge.time">⏱️ ≈ 6-7 minutes</span>
         </div>
+      </div>
+
+      <div class="card nick-card">
+        <label for="campo-nickname" data-i18n="welcome.nickname.label">Choisissez un pseudo (pas besoin de votre vrai nom) :</label>
+        <input type="text" id="campo-nickname" maxlength="20" autocomplete="nickname"
+               data-i18n-placeholder="welcome.nickname.placeholder" placeholder="Votre pseudo" />
+        <p id="erro-nickname" class="erro oculto" data-i18n="welcome.nickname.error">Veuillez saisir un pseudo pour commencer.</p>
       </div>
 
       <button id="btn-comecar" class="btn btn-primario btn-grande" data-i18n="welcome.button">C'est parti !</button>
@@ -47,7 +54,7 @@
           <li data-i18n="consent.list.2">Répondre à une question de comparaison ;</li>
           <li data-i18n="consent.list.3">Donner votre meilleure estimation.</li>
         </ol>
-        <p data-i18n="consent.duration"><strong>Durée :</strong> environ 7 minutes (14 questions).</p>
+        <p data-i18n="consent.duration"><strong>Durée :</strong> environ 6-7 minutes (13 questions).</p>
         <p data-i18n="consent.confidentiality"><strong>Confidentialité :</strong> aucune donnée personnelle identifiable ne sera collectée. Les réponses sont enregistrées de manière anonyme et utilisées uniquement à des fins académiques. Votre participation est volontaire et vous pouvez interrompre à tout moment en fermant la page.</p>
         <p data-i18n="consent.agree">En cliquant sur « J'accepte et souhaite participer », vous déclarez avoir lu et accepté ces conditions.</p>
       </div>
@@ -62,20 +69,19 @@
         <ol class="passos">
           <li><span data-i18n="instructions.step1">🎡 Faites tourner la roue et notez le nombre obtenu.</span></li>
           <li><span data-i18n="instructions.step2">Dites si la vraie valeur est supérieure ou inférieure à ce nombre.</span></li>
-          <li><span data-i18n="instructions.step3">Donnez votre meilleure estimation (vous avez ≈ 30 secondes).</span></li>
+          <li><span data-i18n="instructions.step3">Donnez votre meilleure estimation.</span></li>
         </ol>
         <p data-i18n="instructions.p2">Fiez-vous à votre instinct — il n'y a pas de mauvaise réponse !</p>
       </div>
       <button id="btn-iniciar" class="btn btn-primario btn-grande" data-i18n="instructions.button">Commencer l'aventure</button>
     </section>
 
-    <!-- TELA 3: PERGUNTAS (14 rodadas) -->
+    <!-- TELA 3: PERGUNTAS (13 rodadas) -->
     <section id="tela-pergunta" class="tela">
       <div class="progresso-topo">
         <div class="barra-progresso"><div id="barra-progresso" class="barra-preenchida"></div></div>
         <div class="progresso-info">
-          <span id="texto-progresso" class="texto-progresso">Question 1/14</span>
-          <span id="cronometro" class="cronometro">⏱️ 30s</span>
+          <span id="texto-progresso" class="texto-progresso">Question 1/13</span>
         </div>
       </div>
 
@@ -105,7 +111,6 @@
       <!-- Sub-passo 2: comparação -->
       <div id="passo-comparacao" class="oculto">
         <div class="card pergunta">
-          <p id="info-pergunta" class="info-pergunta oculto"></p>
           <p id="pergunta-comparacao"></p>
         </div>
         <div class="acoes">
@@ -117,7 +122,6 @@
       <!-- Sub-passo 3: estimativa -->
       <div id="passo-estimativa" class="oculto">
         <div class="card">
-          <p id="info-pergunta-estimativa" class="info-pergunta oculto"></p>
           <p id="pergunta-estimativa"></p>
         </div>
         <div class="formulario">
@@ -128,15 +132,43 @@
       </div>
     </section>
 
-    <!-- TELA 4: DEBRIEFING -->
+    <!-- TELA 4: DEBRIEFING + ESTATÍSTICAS + RANKING -->
     <section id="tela-debriefing" class="tela">
-      <h1 data-i18n="debrief.title">Merci beaucoup ! 🎉</h1>
+      <div class="reveal">
+        <div class="reveal-emoji" aria-hidden="true">😱</div>
+        <h1 data-i18n="debrief.reveal">Vous avez été trompé !</h1>
+        <p class="reveal-sub" data-i18n="debrief.revealSub">Cette expérience n'était pas vraiment une question de géographie…</p>
+      </div>
+
       <div class="card">
         <p data-i18n="debrief.objective"><strong>Objectif réel de l'étude :</strong> cette recherche étudie l'<em>effet d'ancrage</em> (Tversky &amp; Kahneman, 1974) — la tendance de nos estimations numériques à être influencées par une valeur initiale arbitraire.</p>
-        <p data-i18n="debrief.explanation">En réalité, à chaque question, la roue était programmée pour s'arrêter sur <strong>l'un de deux nombres possibles</strong>, choisis au hasard. Si les estimations sont influencées par le nombre affiché, cela met en évidence l'effet d'ancrage.</p>
+        <p data-i18n="debrief.explanation">À chaque question, la roue était programmée pour s'arrêter sur l'un de deux nombres possibles, choisis au hasard. Si vos estimations ont été influencées par le nombre affiché, cela met en évidence l'effet d'ancrage.</p>
         <p data-i18n="debrief.anonymity">Vos réponses ont été enregistrées de manière <strong>anonyme</strong>.</p>
       </div>
-      <button id="btn-finalizar" class="btn btn-primario btn-grande" data-i18n="debrief.finish">Terminer</button>
+
+      <!-- Estatísticas -->
+      <h2 data-i18n="stats.title">Vos statistiques</h2>
+      <div class="stats-card">
+        <div class="jogador">
+          <span class="jogador-nome" id="nickname-estatisticas"></span>
+          <span class="jogador-titulo" id="titulo-jogador"></span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-rotulo" data-i18n="stats.score">Score</span><span class="stat-valor" id="stat-score">—</span></div>
+          <div class="stat"><span class="stat-rotulo" data-i18n="stats.accuracy">Précision moyenne</span><span class="stat-valor" id="stat-precisao">—</span></div>
+          <div class="stat"><span class="stat-rotulo" data-i18n="stats.time">Temps total</span><span class="stat-valor" id="stat-tempo">—</span></div>
+          <div class="stat"><span class="stat-rotulo" data-i18n="stats.best">Meilleure réponse</span><span class="stat-valor" id="stat-melhor">—</span></div>
+          <div class="stat"><span class="stat-rotulo" data-i18n="stats.worst">Question la plus difficile</span><span class="stat-valor" id="stat-pior">—</span></div>
+        </div>
+      </div>
+
+      <!-- Ranking -->
+      <h2 data-i18n="leaderboard.title">Classement</h2>
+      <div class="placar">
+        <p id="sua-posicao" class="sua-posicao"></p>
+        <ol id="top5" class="top5"></ol>
+      </div>
+
       <p id="status-envio" class="status oculto" aria-live="polite"></p>
     </section>
 

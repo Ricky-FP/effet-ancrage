@@ -186,17 +186,145 @@ h1 {
 
 .texto-progresso { font-weight: 700; color: var(--cor-primaria); }
 
-.cronometro {
-  font-weight: 700;
-  color: var(--cor-secundaria);
-  background: var(--cor-card);
-  border: 1px solid var(--cor-borda);
-  border-radius: 999px;
-  padding: 0.15rem 0.7rem;
-  font-variant-numeric: tabular-nums;
+/* ===== Campo de apelido ===== */
+.nick-card label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
 
-.cronometro.urgente { color: var(--cor-ancora); border-color: #fca5a5; }
+#campo-nickname {
+  width: 100%;
+  max-width: 320px;
+  font-size: 1.05rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+  text-align: center;
+}
+
+#campo-nickname:focus { outline: none; border-color: var(--cor-primaria); }
+
+/* ===== Revelação (débriefing) ===== */
+.reveal {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.reveal-emoji { font-size: 4rem; animation: flutuar 2.5s ease-in-out infinite; }
+
+.reveal h1 {
+  font-size: 2.2rem;
+  margin: 0.25rem 0;
+  color: var(--cor-ancora);
+}
+
+.reveal-sub {
+  font-size: 1.1rem;
+  color: var(--cor-secundaria);
+  margin: 0;
+}
+
+/* ===== Estatísticas ===== */
+.stats-card {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.06);
+}
+
+.jogador {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.jogador-nome {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+}
+
+.jogador-titulo {
+  display: block;
+  font-weight: 600;
+  color: var(--cor-dourado);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+}
+
+.stat {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+}
+
+.stat-rotulo {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cor-secundaria);
+}
+
+.stat-valor {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+}
+
+/* ===== Ranking ===== */
+.placar {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.06);
+}
+
+.sua-posicao {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 0 0 0.75rem;
+}
+
+.top5 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.top5 li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  margin-bottom: 0.35rem;
+  background: #f8fafc;
+}
+
+.top5 li.voce {
+  background: #ecfdf5;
+  border: 2px solid var(--cor-primaria);
+  font-weight: 700;
+}
+
+.top5 .medalha { font-size: 1.3rem; }
+.top5 .nome { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top5 .pontos { font-weight: 800; color: var(--cor-primaria); }
+.placar-carregando { color: var(--cor-secundaria); }
 
 /* ===== Roda da Fortuna ===== */
 .roda-wrapper {

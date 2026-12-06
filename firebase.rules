@@ -1,6 +1,12 @@
 {
   "rules": {
-    ".read": false,
-    ".write": true
+    "participants": {
+      ".read": false,
+      ".write": true
+    },
+    "placar": {
+      ".read": true,
+      ".write": true
+    }
   }
 }
