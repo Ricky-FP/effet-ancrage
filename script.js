@@ -86,6 +86,10 @@ const TRADUCTIONS = {
     "leaderboard.loading": "Chargement du classement…",
     "leaderboard.empty": "Aucun joueur pour l'instant. Soyez le premier !",
     "leaderboard.demo": "Classement indisponible en mode démonstration (Firebase non configuré).",
+    "review.title": "Vos réponses",
+    "review.question": "Question {n}",
+    "review.your": "Votre réponse",
+    "review.true": "Vraie réponse",
     "status.success": "✅ Réponse enregistrée avec succès. Vous pouvez maintenant fermer la page.",
     "status.demo": "Mode démonstration : les données n'ont pas été envoyées (Firebase non configuré).",
     "status.error": "⚠️ Impossible d'envoyer la réponse. Vérifiez votre connexion.",
@@ -148,6 +152,10 @@ const TRADUCTIONS = {
     "leaderboard.loading": "Loading leaderboard…",
     "leaderboard.empty": "No players yet. Be the first!",
     "leaderboard.demo": "Leaderboard unavailable in demo mode (Firebase not configured).",
+    "review.title": "Your answers",
+    "review.question": "Question {n}",
+    "review.your": "Your answer",
+    "review.true": "True answer",
     "status.success": "✅ Response recorded successfully. You may now close the page.",
     "status.demo": "Demo mode: data was not sent (Firebase not configured).",
     "status.error": "⚠️ Could not send the response. Check your connection.",
@@ -210,6 +218,10 @@ const TRADUCTIONS = {
     "leaderboard.loading": "Carregando ranking…",
     "leaderboard.empty": "Ainda não há jogadores. Seja o primeiro!",
     "leaderboard.demo": "Ranking indisponível no modo demonstração (Firebase não configurado).",
+    "review.title": "Suas respostas",
+    "review.question": "Pergunta {n}",
+    "review.your": "Sua resposta",
+    "review.true": "Resposta verdadeira",
     "status.success": "✅ Resposta registrada com sucesso. Você já pode fechar a página.",
     "status.demo": "Modo demonstração: dados não foram enviados (Firebase não configurado).",
     "status.error": "⚠️ Não foi possível enviar a resposta. Verifique sua conexão.",
@@ -647,6 +659,7 @@ function enviarEstimativa() {
 function terminarExperimento() {
   mostrarTela("tela-debriefing");
   exibirEstatisticas();
+  exibirRespostas();
   finalizarEnvio();
 }
 
@@ -691,6 +704,25 @@ function exibirEstatisticas() {
   document.getElementById("stat-pior").textContent = pior ? `Question ${pior.question_id}` : "—";
 
   window.scoreFinal = score;
+}
+
+function exibirRespostas() {
+  const container = document.getElementById("lista-respostas");
+  const ordenadas = [...respostas].sort((a, b) => a.question_id - b.question_id);
+  container.innerHTML = ordenadas.map((r) => {
+    const p = PERGUNTAS.find((q) => q.id === r.question_id);
+    const texto = p ? p.estimativa[langue] : "";
+    return `<details class="pergunta-resposta">
+      <summary>
+        <span class="pr-numero">${t("review.question").replace("{n}", r.question_id)}</span>
+        <span class="pr-sua">${t("review.your")}: <strong>${r.estimation}</strong></span>
+      </summary>
+      <div class="pr-corpo">
+        <p class="pr-texto">${escapeHtml(texto)}</p>
+        <p class="pr-verdadeira">✅ ${t("review.true")}: <strong>${p ? p.vraie : "—"}</strong></p>
+      </div>
+    </details>`;
+  }).join("");
 }
 
 async function finalizarEnvio() {
