@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Étude sur les estimations numériques</title>
+  <title>Explorateurs des nombres — Étude sur les estimations</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="container">
 
-    <!-- TELA 1: CONSENTIMENTO -->
-    <section id="tela-consentimento" class="tela ativa">
-      <h1 data-i18n="consent.title">Étude sur les estimations numériques</h1>
+    <!-- TELA 0: BOAS-VINDAS -->
+    <section id="tela-boasvindas" class="tela ativa">
+      <div class="hero">
+        <div class="hero-emoji" aria-hidden="true">🌍</div>
+        <h1 data-i18n="welcome.title">Salut !</h1>
+        <p class="hero-sub" data-i18n="welcome.subtitle">Merci beaucoup d'être là pour participer. 🙌</p>
+      </div>
 
-      <!-- Seletor de idioma -->
       <div class="seletor-idioma" role="group" aria-label="Language">
         <span class="rotulo-idioma" data-i18n="lang.label">Langue :</span>
         <button class="btn-idioma ativo" data-lang="fr" type="button">Français</button>
@@ -22,89 +25,118 @@
       </div>
 
       <div class="card">
+        <p data-i18n="welcome.p1">Nous allons explorer ensemble <strong>14 questions</strong> de géographie et de science à travers une petite « roue de la fortune ». Il n'y a pas de bonnes ni de mauvaises réponses : votre première estimation est toujours la meilleure !</p>
+
+        <div class="badges">
+          <span class="badge" data-i18n="welcome.badge.questions">🧭 14 questions</span>
+          <span class="badge" data-i18n="welcome.badge.time">⏱️ ≈ 7 minutes</span>
+        </div>
+      </div>
+
+      <button id="btn-comecar" class="btn btn-primario btn-grande" data-i18n="welcome.button">C'est parti !</button>
+    </section>
+
+    <!-- TELA 1: CONSENTIMENTO -->
+    <section id="tela-consentimento" class="tela">
+      <h1 data-i18n="consent.title">Étude sur les estimations numériques</h1>
+      <div class="card">
         <p data-i18n="consent.p1">Vous êtes invité(e) à participer à une brève étude sur la façon dont les gens font des estimations numériques.</p>
-
-        <p data-i18n="consent.task.intro">La tâche consiste à :</p>
+        <p data-i18n="consent.list.intro">La tâche consiste à :</p>
         <ol>
-          <li data-i18n="consent.task.1">Faire tourner une « roue de la fortune » virtuelle ;</li>
-          <li data-i18n="consent.task.2">Répondre à une question de comparaison ;</li>
-          <li data-i18n="consent.task.3">Fournir une estimation numérique.</li>
+          <li data-i18n="consent.list.1">Faire tourner une « roue de la fortune » virtuelle ;</li>
+          <li data-i18n="consent.list.2">Répondre à une question de comparaison ;</li>
+          <li data-i18n="consent.list.3">Donner votre meilleure estimation.</li>
         </ol>
-
-        <p data-i18n="consent.duration"><strong>Durée :</strong> environ 3 minutes.</p>
-
+        <p data-i18n="consent.duration"><strong>Durée :</strong> environ 7 minutes (14 questions).</p>
         <p data-i18n="consent.confidentiality"><strong>Confidentialité :</strong> aucune donnée personnelle identifiable ne sera collectée. Les réponses sont enregistrées de manière anonyme et utilisées uniquement à des fins académiques. Votre participation est volontaire et vous pouvez interrompre à tout moment en fermant la page.</p>
-
         <p data-i18n="consent.agree">En cliquant sur « J'accepte et souhaite participer », vous déclarez avoir lu et accepté ces conditions.</p>
       </div>
       <button id="btn-consentir" class="btn btn-primario" data-i18n="consent.button">J'accepte et souhaite participer</button>
     </section>
 
-    <!-- TELA 2: INSTRUÇÕES + RODA -->
-    <section id="tela-roda" class="tela">
-      <h1 data-i18n="wheel.title">La Roue de la Fortune</h1>
+    <!-- TELA 2: INSTRUÇÕES -->
+    <section id="tela-instrucoes" class="tela">
+      <h1 data-i18n="instructions.title">Comment ça marche ?</h1>
       <div class="card">
-        <p data-i18n="wheel.instruction1">Cliquez sur le bouton ci-dessous pour faire tourner la roue de la fortune.</p>
-        <p data-i18n="wheel.instruction2">Observez attentivement le nombre sur lequel elle s'arrête.</p>
+        <p data-i18n="instructions.p1">Pour chaque question :</p>
+        <ol class="passos">
+          <li><span data-i18n="instructions.step1">🎡 Faites tourner la roue et notez le nombre obtenu.</span></li>
+          <li><span data-i18n="instructions.step2">Dites si la vraie valeur est supérieure ou inférieure à ce nombre.</span></li>
+          <li><span data-i18n="instructions.step3">Donnez votre meilleure estimation (vous avez ≈ 30 secondes).</span></li>
+        </ol>
+        <p data-i18n="instructions.p2">Fiez-vous à votre instinct — il n'y a pas de mauvaise réponse !</p>
+      </div>
+      <button id="btn-iniciar" class="btn btn-primario btn-grande" data-i18n="instructions.button">Commencer l'aventure</button>
+    </section>
+
+    <!-- TELA 3: PERGUNTAS (14 rodadas) -->
+    <section id="tela-pergunta" class="tela">
+      <div class="progresso-topo">
+        <div class="barra-progresso"><div id="barra-progresso" class="barra-preenchida"></div></div>
+        <div class="progresso-info">
+          <span id="texto-progresso" class="texto-progresso">Question 1/14</span>
+          <span id="cronometro" class="cronometro">⏱️ 30s</span>
+        </div>
       </div>
 
-      <div class="roda-wrapper">
-        <div class="ponteiro" aria-hidden="true">▼</div>
-        <svg id="roda" viewBox="0 0 300 300" role="img" aria-label="Roue de la fortune">
-          <g id="grupo-roda"></g>
-          <circle cx="150" cy="150" r="18" fill="#1f2937" />
-          <circle cx="150" cy="150" r="8" fill="#ffffff" />
-        </svg>
+      <!-- Sub-passo 1: roda -->
+      <div id="passo-roda">
+        <h1 data-i18n="wheel.title">Faites tourner la roue</h1>
+        <div class="card">
+          <p data-i18n="wheel.instruction">Cliquez sur le bouton pour faire tourner la roue de la fortune.</p>
+        </div>
+        <div class="roda-wrapper">
+          <div class="ponteiro" aria-hidden="true">▼</div>
+          <svg id="roda" viewBox="0 0 300 300" role="img" aria-label="Roue de la fortune">
+            <g id="grupo-roda"></g>
+            <circle cx="150" cy="150" r="18" fill="#1f2937" />
+            <circle cx="150" cy="150" r="8" fill="#ffffff" />
+          </svg>
+        </div>
+        <div id="resultado-roda" class="resultado-roda oculto" aria-live="polite">
+          <span data-i18n="wheel.result">La roue s'est arrêtée sur :</span> <span id="valor-ancora"></span>
+        </div>
+        <div class="acoes">
+          <button id="btn-girar" class="btn btn-primario btn-grande" data-i18n="wheel.spin">Faire tourner la roue</button>
+          <button id="btn-continuar-roda" class="btn btn-secundario oculto" data-i18n="wheel.continue">Continuer →</button>
+        </div>
       </div>
 
-      <div id="resultado-roda" class="resultado-roda oculto" aria-live="polite">
-        <span data-i18n="wheel.result">La roue s'est arrêtée sur :</span> <span id="valor-ancora"></span>
+      <!-- Sub-passo 2: comparação -->
+      <div id="passo-comparacao" class="oculto">
+        <div class="card pergunta">
+          <p id="info-pergunta" class="info-pergunta oculto"></p>
+          <p id="pergunta-comparacao"></p>
+        </div>
+        <div class="acoes">
+          <button id="btn-maior" class="btn btn-primario" data-i18n="comparison.greater">Supérieur</button>
+          <button id="btn-menor" class="btn btn-secundario" data-i18n="comparison.less">Inférieur</button>
+        </div>
       </div>
 
-      <div class="acoes">
-        <button id="btn-girar" class="btn btn-primario" data-i18n="wheel.spin">Faire tourner la roue</button>
-        <button id="btn-continuar-roda" class="btn btn-secundario oculto" data-i18n="wheel.continue">Continuer →</button>
+      <!-- Sub-passo 3: estimativa -->
+      <div id="passo-estimativa" class="oculto">
+        <div class="card">
+          <p id="info-pergunta-estimativa" class="info-pergunta oculto"></p>
+          <p id="pergunta-estimativa"></p>
+        </div>
+        <div class="formulario">
+          <input type="number" id="campo-estimativa" min="0" step="any" inputmode="decimal" />
+          <button id="btn-enviar-estimativa" class="btn btn-primario" data-i18n="estimate.button">Valider</button>
+        </div>
+        <p id="erro-estimativa" class="erro oculto" data-i18n="estimate.error">Veuillez saisir un nombre valide.</p>
       </div>
     </section>
 
-    <!-- TELA 3: PERGUNTA DE COMPARAÇÃO -->
-    <section id="tela-comparacao" class="tela">
-      <h1 data-i18n="comparison.title">Question</h1>
-      <div class="card pergunta">
-        <p data-i18n="comparison.question">Le nombre de pays africains membres de l'ONU est-il supérieur ou inférieur à 65 ?</p>
-      </div>
-      <div class="acoes">
-        <button id="btn-maior" class="btn btn-primario" data-i18n="comparison.greater">Supérieur</button>
-        <button id="btn-menor" class="btn btn-secundario" data-i18n="comparison.less">Inférieur</button>
-      </div>
-    </section>
-
-    <!-- TELA 4: ESTIMATIVA -->
-    <section id="tela-estimativa" class="tela">
-      <h1 data-i18n="estimate.title">Votre estimation</h1>
-      <div class="card">
-        <p data-i18n="estimate.question">Selon vous, quel est le nombre de pays africains membres de l'ONU ?</p>
-        <p class="dica" data-i18n="estimate.hint">Saisissez un nombre entier (votre meilleure estimation).</p>
-      </div>
-      <div class="formulario">
-        <input type="number" id="campo-estimativa" min="0" step="1" inputmode="numeric"
-               data-i18n-placeholder="estimate.placeholder" placeholder="Ex. : 30" />
-        <button id="btn-enviar-estimativa" class="btn btn-primario" data-i18n="estimate.button">Envoyer l'estimation</button>
-      </div>
-      <p id="erro-estimativa" class="erro oculto" data-i18n="estimate.error">Veuillez saisir un nombre entier valide (0 ou plus).</p>
-    </section>
-
-    <!-- TELA 5: DEBRIEFING -->
+    <!-- TELA 4: DEBRIEFING -->
     <section id="tela-debriefing" class="tela">
-      <h1 data-i18n="debrief.title">Merci de votre participation !</h1>
+      <h1 data-i18n="debrief.title">Merci beaucoup ! 🎉</h1>
       <div class="card">
         <p data-i18n="debrief.objective"><strong>Objectif réel de l'étude :</strong> cette recherche étudie l'<em>effet d'ancrage</em> (Tversky &amp; Kahneman, 1974) — la tendance de nos estimations numériques à être influencées par une valeur initiale arbitraire.</p>
-
-        <p data-i18n="debrief.explanation">En réalité, la roue de la fortune était programmée pour s'arrêter toujours sur <strong>10</strong> ou <strong>65</strong>, de manière aléatoire. Si les estimations des participants ayant vu 65 sont, en moyenne, plus élevées que celles des participants ayant vu 10, cela met en évidence l'effet d'ancrage.</p>
-
+        <p data-i18n="debrief.explanation">En réalité, à chaque question, la roue était programmée pour s'arrêter sur <strong>l'un de deux nombres possibles</strong>, choisis au hasard. Si les estimations sont influencées par le nombre affiché, cela met en évidence l'effet d'ancrage.</p>
         <p data-i18n="debrief.anonymity">Vos réponses ont été enregistrées de manière <strong>anonyme</strong>.</p>
       </div>
-      <button id="btn-finalizar" class="btn btn-primario" data-i18n="debrief.finish">Terminer</button>
+      <button id="btn-finalizar" class="btn btn-primario btn-grande" data-i18n="debrief.finish">Terminer</button>
       <p id="status-envio" class="status oculto" aria-live="polite"></p>
     </section>
 

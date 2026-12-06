@@ -1,31 +1,33 @@
 /* ============================================================
-   Estudo sobre Estimativas Numéricas — Efeito de Ancoragem
-   Estilos globais e animação da Roda da Fortuna
+   Explorateurs des nombres — Effet d'Ancrage
+   Thème géographie / gamifié
    ============================================================ */
 
 :root {
-  --cor-fundo: #f4f6fb;
+  --cor-fundo: #eef5f2;
   --cor-texto: #1f2937;
-  --cor-primaria: #2563eb;
-  --cor-primaria-hover: #1d4ed8;
-  --cor-secundaria: #6b7280;
-  --cor-secundaria-hover: #4b5563;
-  --cor-borda: #e5e7eb;
+  --cor-primaria: #0f766e;
+  --cor-primaria-hover: #115e59;
+  --cor-secundaria: #64748b;
+  --cor-secundaria-hover: #475569;
+  --cor-borda: #dbe5e1;
   --cor-card: #ffffff;
   --cor-ancora: #dc2626;
+  --cor-dourado: #f59e0b;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
-  background: var(--cor-fundo);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(15, 118, 110, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.10), transparent 40%),
+    var(--cor-fundo);
   color: var(--cor-texto);
   line-height: 1.6;
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,95 +38,64 @@ body {
 }
 
 /* ===== Telas ===== */
-.tela {
-  display: none;
-  animation: aparecer 0.35s ease;
-}
-
-.tela.ativa {
-  display: block;
-}
+.tela { display: none; animation: aparecer 0.35s ease; }
+.tela.ativa { display: block; }
 
 @keyframes aparecer {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 h1 {
-  font-size: 1.7rem;
+  font-size: 1.8rem;
   text-align: center;
   margin: 0.5rem 0 1.25rem;
+  color: var(--cor-primaria);
 }
 
 .card {
   background: var(--cor-card);
   border: 1px solid var(--cor-borda);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 1.25rem 1.5rem;
   margin-bottom: 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.06);
 }
 
-.card ol,
-.card ul {
-  padding-left: 1.4rem;
+.card ol, .card ul { padding-left: 1.4rem; }
+
+.pergunta { font-size: 1.15rem; text-align: center; }
+
+/* ===== Hero (boas-vindas) ===== */
+.hero { text-align: center; margin-top: 0.5rem; }
+
+.hero-emoji { font-size: 4rem; animation: flutuar 2.5s ease-in-out infinite; }
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
 }
 
-.pergunta {
-  font-size: 1.15rem;
-  text-align: center;
-}
+.hero h1 { font-size: 2.4rem; margin: 0.5rem 0 0.25rem; }
 
-.ancora {
-  color: var(--cor-ancora);
-  font-weight: 700;
-  font-size: 1.3em;
-}
+.hero-sub { font-size: 1.15rem; text-align: center; color: var(--cor-secundaria); margin: 0 0 1rem; }
 
-.dica {
-  color: var(--cor-secundaria);
-  font-size: 0.9rem;
-}
-
-/* ===== Botões ===== */
-.acoes {
+.badges {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.6rem;
   justify-content: center;
   flex-wrap: wrap;
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
 }
 
-.btn {
-  border: none;
-  border-radius: 8px;
-  padding: 0.8rem 1.5rem;
-  font-size: 1rem;
+.badge {
+  background: #ecfdf5;
+  color: var(--cor-primaria);
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, transform 0.05s ease;
-}
-
-.btn:active {
-  transform: scale(0.97);
-}
-
-.btn-primario {
-  background: var(--cor-primaria);
-  color: #fff;
-}
-
-.btn-primario:hover {
-  background: var(--cor-primaria-hover);
-}
-
-.btn-secundario {
-  background: var(--cor-secundaria);
-  color: #fff;
-}
-
-.btn-secundario:hover {
-  background: var(--cor-secundaria-hover);
+  font-size: 0.95rem;
 }
 
 /* ===== Seletor de idioma ===== */
@@ -137,11 +108,7 @@ h1 {
   margin-bottom: 1.25rem;
 }
 
-.rotulo-idioma {
-  font-weight: 600;
-  color: var(--cor-secundaria);
-  margin-right: 0.25rem;
-}
+.rotulo-idioma { font-weight: 600; color: var(--cor-secundaria); margin-right: 0.25rem; }
 
 .btn-idioma {
   border: 2px solid var(--cor-borda);
@@ -155,9 +122,7 @@ h1 {
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.btn-idioma:hover {
-  border-color: var(--cor-primaria);
-}
+.btn-idioma:hover { border-color: var(--cor-primaria); }
 
 .btn-idioma.ativo {
   background: var(--cor-primaria);
@@ -165,10 +130,78 @@ h1 {
   color: #fff;
 }
 
+/* ===== Botões ===== */
+.acoes {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-grande { padding: 0.95rem 2rem; font-size: 1.1rem; }
+
+.btn-primario { background: var(--cor-primaria); color: #fff; }
+.btn-primario:hover { background: var(--cor-primaria-hover); }
+
+.btn-secundario { background: var(--cor-secundaria); color: #fff; }
+.btn-secundario:hover { background: var(--cor-secundaria-hover); }
+
+/* ===== Progresso + cronômetro ===== */
+.progresso-topo { margin-bottom: 1.5rem; }
+
+.barra-progresso {
+  height: 12px;
+  background: #dbe5e1;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.barra-preenchida {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-dourado));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.progresso-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.texto-progresso { font-weight: 700; color: var(--cor-primaria); }
+
+.cronometro {
+  font-weight: 700;
+  color: var(--cor-secundaria);
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cronometro.urgente { color: var(--cor-ancora); border-color: #fca5a5; }
+
 /* ===== Roda da Fortuna ===== */
 .roda-wrapper {
   position: relative;
-  width: min(320px, 82vw);
+  width: min(300px, 80vw);
   margin: 0 auto 1rem;
 }
 
@@ -179,16 +212,12 @@ h1 {
   transform: translateX(-50%);
   z-index: 2;
   font-size: 2rem;
-  color: #dc2626;
+  color: var(--cor-ancora);
   line-height: 1;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
-#roda {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+#roda { display: block; width: 100%; height: auto; }
 
 #grupo-roda {
   transition: transform 3s cubic-bezier(0.15, 0.9, 0.25, 1);
@@ -197,19 +226,33 @@ h1 {
 
 .resultado-roda {
   text-align: center;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   background: var(--cor-card);
   border: 2px solid var(--cor-ancora);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 0.9rem;
   margin: 0.5rem auto 1rem;
-  max-width: 360px;
+  max-width: 380px;
 }
 
 .resultado-roda span {
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 800;
   color: var(--cor-ancora);
+}
+
+/* ===== Pergunta / info ===== */
+.info-pergunta {
+  font-size: 0.9rem;
+  color: var(--cor-secundaria);
+  font-style: italic;
+  margin: 0 0 0.6rem;
+}
+
+#pergunta-comparacao, #pergunta-estimativa {
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
+  text-align: center;
 }
 
 /* ===== Formulário de estimativa ===== */
@@ -224,36 +267,32 @@ h1 {
   font-size: 1.15rem;
   padding: 0.7rem 0.9rem;
   border: 2px solid var(--cor-borda);
-  border-radius: 8px;
-  width: 140px;
+  border-radius: 10px;
+  width: 180px;
   text-align: center;
 }
 
-#campo-estimativa:focus {
-  outline: none;
-  border-color: var(--cor-primaria);
-}
+#campo-estimativa:focus { outline: none; border-color: var(--cor-primaria); }
 
-.erro {
-  color: #dc2626;
-  text-align: center;
-  font-weight: 600;
-}
+.erro { color: #dc2626; text-align: center; font-weight: 600; }
 
-.status {
-  text-align: center;
-  margin-top: 1rem;
-  font-weight: 600;
-}
+.status { text-align: center; margin-top: 1rem; font-weight: 600; }
+
+/* ===== Passos das instruções ===== */
+.passos li { margin-bottom: 0.5rem; }
 
 /* ===== Utilitários ===== */
-.oculto {
-  display: none !important;
+.oculto { display: none !important; }
+
+.btn:focus-visible,
+#campo-estimativa:focus-visible,
+.btn-idioma:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 2px;
 }
 
-/* Acessibilidade: foco visível */
-.btn:focus-visible,
-#campo-estimativa:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 2px;
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  .hero h1 { font-size: 2rem; }
+  .btn-grande { width: 100%; }
 }
