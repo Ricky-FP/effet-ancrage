@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel — Effet d'Ancrage</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #f1f5f9; }
+    h2 { margin-top: 2rem; }
+    .painel-tabela {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 0.5rem;
+    }
+    .painel-tabela th, .painel-tabela td {
+      border: 1px solid #e2e8f0;
+      padding: 0.5rem 0.6rem;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .painel-tabela th { background: #0f766e; color: #fff; }
+    .painel-tabela tr:nth-child(even) td { background: #f8fafc; }
+    .card-resumo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+    .mini-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .mini-card .valor { font-size: 1.6rem; font-weight: 800; color: #0f766e; }
+    .mini-card .rotulo { font-size: 0.85rem; color: #64748b; font-weight: 600; }
+    .participante-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 0.75rem; overflow: hidden; }
+    .participante-card summary { cursor: pointer; padding: 0.7rem 1rem; font-weight: 700; list-style: none; }
+    .participante-card summary::-webkit-details-marker { display: none; }
+    .participante-card .corpo { padding: 0 0.75rem 0.75rem; }
+    .senha-box { max-width: 360px; margin: 3rem auto; text-align: center; }
+    .senha-box input { width: 100%; font-size: 1.1rem; padding: 0.7rem; border: 2px solid #e2e8f0; border-radius: 10px; text-align: center; margin-bottom: 0.75rem; }
+    .btn-bloco { width: 100%; margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <!-- Tela de senha -->
+    <div id="tela-senha" class="senha-box">
+      <h1>🔒 Painel do experimento</h1>
+      <p>Digite o código de acesso para ver as respostas:</p>
+      <input type="password" id="campo-senha" placeholder="Código de acesso" />
+      <button id="btn-entrar" class="btn btn-primario btn-bloco">Entrar</button>
+      <p id="erro-senha" class="erro oculto">Código incorreto. Tente novamente.</p>
+    </div>
+
+    <!-- Painel -->
+    <div id="tela-painel" class="oculto">
+      <h1>📊 Painel — Effet d'Ancrage</h1>
+
+      <div id="resumo" class="card-resumo"></div>
+
+      <h2>🏆 Ranking</h2>
+      <div id="ranking"></div>
+
+      <h2>📈 Médias por pergunta</h2>
+      <div id="medias"></div>
+
+      <h2>👥 Respostas de todos</h2>
+      <div id="participantes"></div>
+
+      <button id="btn-exportar" class="btn btn-primario btn-bloco">⬇️ Exportar tudo em CSV</button>
+      <p id="status-painel" class="status oculto"></p>
+    </div>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       Painel administrativo (somente leitura)
+       ============================================================ */
+    const FIREBASE_URL = "https://effet-ancrage-default-rtdb.europe-west1.firebasedatabase.app/";
+    const SENHA = "ancoragem"; // <-- troque por um código seu
+
+    const ROTULOS = {
+      1: "Ásia (% pop.)", 2: "Países africanos ONU", 3: "Turquia (milhões)",
+      4: "Acesso à internet (%)", 5: "Energia renovável (%)", 6: "Insetos (%)",
+      7: "Fronteiras da Rússia", 8: "Países sem mar", 9: "Países de língua espanhola",
+      10: "Plástico reciclado (%)", 11: "Fusos horários da Rússia",
+      12: "Países na Copa de 1930", 13: "Plantas comestíveis (%)",
+    };
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function mostrar(el, visivel) { el.classList.toggle("oculto", !visivel); }
+
+    // ---------------- Senha ----------------
+    document.getElementById("btn-entrar").addEventListener("click", entrar);
+    document.getElementById("campo-senha").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") entrar();
+    });
+
+    function entrar() {
+      const valor = document.getElementById("campo-senha").value;
+      if (valor === SENHA) {
+        mostrar(document.getElementById("tela-senha"), false);
+        mostrar(document.getElementById("tela-painel"), true);
+        carregarTudo();
+      } else {
+        mostrar(document.getElementById("erro-senha"), true);
+      }
+    }
+
+    // ---------------- Carregar dados ----------------
+    async function carregarTudo() {
+      const status = document.getElementById("status-painel");
+      mostrar(status, true);
+      status.textContent = "Carregando dados…";
+      try {
+        const [placar, participantes, estatisticas] = await Promise.all([
+          (await fetch(FIREBASE_URL + "placar.json")).json(),
+          (await fetch(FIREBASE_URL + "participants.json")).json(),
+          (await fetch(FIREBASE_URL + "estatisticas.json")).json(),
+        ]);
+
+        window._participantes = participantes || {};
+        window._placar = placar || {};
+
+        renderResumo(participantes, placar, estatisticas);
+        renderRanking(placar);
+        renderMedias(estatisticas);
+        renderParticipantes(participantes);
+        mostrar(status, false);
+      } catch (err) {
+        status.textContent = "Erro ao carregar: " + err.message;
+        status.style.color = "#dc2626";
+        console.error(err);
+      }
+    }
+
+    // ---------------- Resumo ----------------
+    function renderResumo(participantes, placar, estatisticas) {
+      const parts = participantes ? Object.values(participantes) : [];
+      const totalRespostas = parts.reduce((s, p) => s + (p.reponses ? p.reponses.length : 0), 0);
+      const scores = (placar ? Object.values(placar) : []).map((e) => e.score).filter((n) => typeof n === "number");
+      const maior = scores.length ? Math.max(...scores) : 0;
+      document.getElementById("resumo").innerHTML = `
+        <div class="mini-card"><div class="valor">${parts.length}</div><div class="rotulo">Participantes</div></div>
+        <div class="mini-card"><div class="valor">${totalRespostas}</div><div class="rotulo">Respostas</div></div>
+        <div class="mini-card"><div class="valor">${maior}</div><div class="rotulo">Maior score</div></div>
+      `;
+    }
+
+    // ---------------- Ranking ----------------
+    function renderRanking(placar) {
+      const container = document.getElementById("ranking");
+      const entradas = placar ? Object.values(placar).filter((e) => e && typeof e.score === "number") : [];
+      entradas.sort((a, b) => b.score - a.score);
+      if (!entradas.length) {
+        container.innerHTML = "<p>Nenhum jogador ainda.</p>";
+        return;
+      }
+      const linhas = entradas.map((e, i) =>
+        `<tr><td>${["🥇","🥈","🥉"][i] || (i + 1) + "º"}</td><td>${escapeHtml(e.nickname)}</td><td>${e.score}</td></tr>`
+      ).join("");
+      container.innerHTML = `<table class="painel-tabela"><thead><tr><th>Posição</th><th>Nick</th><th>Score</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    }
+
+    // ---------------- Médias ----------------
+    function renderMedias(estatisticas) {
+      const container = document.getElementById("medias");
+      const arr = estatisticas || [];
+      const linhas = arr.map((v, i) => {
+        if (!v || !v.n) return `<tr><td>${i + 1}</td><td>${ROTULOS[i + 1] || "—"}</td><td>—</td><td>—</td></tr>`;
+        return `<tr><td>${i + 1}</td><td>${ROTULOS[i + 1] || "—"}</td><td>${v.n}</td><td>${Math.round(v.soma / v.n)}</td></tr>`;
+      }).join("");
+      container.innerHTML = `<table class="painel-tabela"><thead><tr><th>#</th><th>Pergunta</th><th>n</th><th>Média</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    }
+
+    // ---------------- Respostas de todos ----------------
+    function renderParticipantes(participantes) {
+      const container = document.getElementById("participantes");
+      if (!participantes || !Object.keys(participantes).length) {
+        container.innerHTML = "<p>Nenhuma resposta ainda.</p>";
+        return;
+      }
+      const cards = Object.values(participantes).map((p) => {
+        const respostas = p.reponses || [];
+        const linhas = respostas.map((r) => `
+          <tr>
+            <td>${r.question_id}</td>
+            <td>${ROTULOS[r.question_id] || "—"}</td>
+            <td>${r.condition === "haute" ? "Alta" : "Baixa"}</td>
+            <td>${r.ancre_affichee}</td>
+            <td>${r.reponse_comparaison === "superieur" ? "Maior" : (r.reponse_comparaison === "inferieur" ? "Menor" : "—")}</td>
+            <td><strong>${r.estimation}</strong></td>
+          </tr>
+        `).join("");
+        return `<details class="participante-card">
+          <summary>👤 ${escapeHtml(p.nickname || "?")} — ${p.score ?? "?"} pts</summary>
+          <div class="corpo">
+            <table class="painel-tabela">
+              <thead><tr><th>#</th><th>Pergunta</th><th>Condição</th><th>Âncora</th><th>Comparação</th><th>Estimativa</th></tr></thead>
+              <tbody>${linhas}</tbody>
+            </table>
+          </div>
+        </details>`;
+      }).join("");
+      container.innerHTML = cards;
+    }
+
+    // ---------------- Exportar CSV ----------------
+    document.getElementById("btn-exportar").addEventListener("click", () => {
+      const participantes = window._participantes || {};
+      const linhas = [];
+      Object.values(participantes).forEach((p) => {
+        (p.reponses || []).forEach((r) => {
+          linhas.push([
+            p.participant_id || "", p.nickname || "", p.score ?? "", p.langue || "",
+            r.question_id, r.dominio || "", r.condition || "", r.ancre_basse ?? "",
+            r.ancre_haute ?? "", r.ancre_affichee ?? "", r.reponse_comparaison || "",
+            r.estimation ?? "", r.temps_ms ?? "",
+          ]);
+        });
+      });
+      const cabecalho = "participant_id,nickname,score,langue,question_id,dominio,condition,ancre_basse,ancre_haute,ancre_affichee,reponse_comparaison,estimation,temps_ms";
+      const csv = [cabecalho, ...linhas.map((l) => l.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(","))].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "respostas_ancoragem.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+</body>
+</html>

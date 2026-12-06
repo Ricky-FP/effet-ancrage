@@ -1,7 +1,7 @@
 {
   "rules": {
     "participants": {
-      ".read": false,
+      ".read": true,
       ".write": true
     },
     "placar": {
