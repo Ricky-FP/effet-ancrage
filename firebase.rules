@@ -7,6 +7,10 @@
     "placar": {
       ".read": true,
       ".write": true
+    },
+    "estatisticas": {
+      ".read": true,
+      ".write": true
     }
   }
 }

@@ -377,6 +377,60 @@ h1 {
 .pr-verdadeira { margin: 0; color: #16a34a; font-weight: 700; }
 .pr-verdadeira strong { font-size: 1.1em; }
 
+/* Barras comparativas (sua resposta × verdadeira × média) */
+.pr-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.pr-linha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pr-rotulo {
+  flex: 0 0 140px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cor-secundaria);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-barra {
+  flex: 1;
+  height: 14px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pr-preenchimento {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.pr-preenchimento.voce { background: var(--cor-primaria); }
+.pr-preenchimento.verdadeiro { background: #16a34a; }
+.pr-preenchimento.media { background: var(--cor-dourado); }
+
+.pr-valor {
+  flex: 0 0 48px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .pr-rotulo { flex: 0 0 105px; font-size: 0.72rem; }
+  .pr-valor { flex: 0 0 42px; }
+}
+
 /* ===== Roda da Fortuna ===== */
 .roda-wrapper {
   position: relative;

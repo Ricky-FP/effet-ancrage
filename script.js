@@ -90,6 +90,7 @@ const TRADUCTIONS = {
     "review.question": "Question {n}",
     "review.your": "Votre réponse",
     "review.true": "Vraie réponse",
+    "review.average": "Moyenne des participants",
     "status.success": "✅ Réponse enregistrée avec succès. Vous pouvez maintenant fermer la page.",
     "status.demo": "Mode démonstration : les données n'ont pas été envoyées (Firebase non configuré).",
     "status.error": "⚠️ Impossible d'envoyer la réponse. Vérifiez votre connexion.",
@@ -156,6 +157,7 @@ const TRADUCTIONS = {
     "review.question": "Question {n}",
     "review.your": "Your answer",
     "review.true": "True answer",
+    "review.average": "Participants' average",
     "status.success": "✅ Response recorded successfully. You may now close the page.",
     "status.demo": "Demo mode: data was not sent (Firebase not configured).",
     "status.error": "⚠️ Could not send the response. Check your connection.",
@@ -222,6 +224,7 @@ const TRADUCTIONS = {
     "review.question": "Pergunta {n}",
     "review.your": "Sua resposta",
     "review.true": "Resposta verdadeira",
+    "review.average": "Média das pessoas",
     "status.success": "✅ Resposta registrada com sucesso. Você já pode fechar a página.",
     "status.demo": "Modo demonstração: dados não foram enviados (Firebase não configurado).",
     "status.error": "⚠️ Não foi possível enviar a resposta. Verifique sua conexão.",
@@ -659,7 +662,6 @@ function enviarEstimativa() {
 function terminarExperimento() {
   mostrarTela("tela-debriefing");
   exibirEstatisticas();
-  exibirRespostas();
   finalizarEnvio();
 }
 
@@ -706,12 +708,23 @@ function exibirEstatisticas() {
   window.scoreFinal = score;
 }
 
-function exibirRespostas() {
+function exibirRespostas(medias) {
   const container = document.getElementById("lista-respostas");
   const ordenadas = [...respostas].sort((a, b) => a.question_id - b.question_id);
   container.innerHTML = ordenadas.map((r) => {
     const p = PERGUNTAS.find((q) => q.id === r.question_id);
     const texto = p ? p.estimativa[langue] : "";
+    const vraie = p ? p.vraie : null;
+    const media = medias && medias[r.question_id] != null ? Math.round(medias[r.question_id]) : null;
+
+    const valores = [r.estimation, vraie, media].filter((v) => v != null && !isNaN(v));
+    const maxVal = Math.max(...valores) || 1;
+
+    const linhas = [];
+    linhas.push(criarBarra(t("review.your"), r.estimation, maxVal, "voce"));
+    if (vraie != null) linhas.push(criarBarra(t("review.true"), vraie, maxVal, "verdadeiro"));
+    if (media != null) linhas.push(criarBarra(t("review.average"), media, maxVal, "media"));
+
     return `<details class="pergunta-resposta">
       <summary>
         <span class="pr-numero">${t("review.question").replace("{n}", r.question_id)}</span>
@@ -719,10 +732,19 @@ function exibirRespostas() {
       </summary>
       <div class="pr-corpo">
         <p class="pr-texto">${escapeHtml(texto)}</p>
-        <p class="pr-verdadeira">✅ ${t("review.true")}: <strong>${p ? p.vraie : "—"}</strong></p>
+        <div class="pr-barras">${linhas.join("")}</div>
       </div>
     </details>`;
   }).join("");
+}
+
+function criarBarra(rotulo, valor, maxVal, classe) {
+  const pct = Math.round((valor / maxVal) * 100);
+  return `<div class="pr-linha">
+    <span class="pr-rotulo">${escapeHtml(rotulo)}</span>
+    <div class="pr-barra"><div class="pr-preenchimento ${classe}" style="width:${pct}%"></div></div>
+    <span class="pr-valor">${valor}</span>
+  </div>`;
 }
 
 async function finalizarEnvio() {
@@ -746,6 +768,7 @@ async function finalizarEnvio() {
     statut.textContent = t("status.demo");
     statut.style.color = "#d97706";
     exibirPlacarDemo();
+    exibirRespostas(null);
     return;
   }
 
@@ -758,7 +781,10 @@ async function finalizarEnvio() {
     });
     if (!resp1.ok) throw new Error(`HTTP ${resp1.status}`);
 
-    // 2) Enregistrer l'entrée du classement
+    // 2) Mettre à jour les statistiques agrégées
+    await atualizarEstatisticas();
+
+    // 3) Enregistrer l'entrée du classement
     await fetch(`${FIREBASE_URL}/placar.json`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -774,14 +800,57 @@ async function finalizarEnvio() {
     statut.style.color = "#16a34a";
     alternarVisibilidade(statut, true);
 
-    // 3) Lire le classement
+    // 4) Lire le classement
     await carregarPlacar();
+
+    // 5) Lire les moyennes et afficher les réponses
+    const medias = await lerMedias();
+    exibirRespostas(medias);
   } catch (err) {
     console.error("Échec de l'envoi :", err);
     statut.textContent = t("status.error");
     statut.style.color = "#dc2626";
     alternarVisibilidade(statut, true);
     exibirPlacarDemo();
+    exibirRespostas(null);
+  }
+}
+
+async function lerEstatisticas() {
+  const resp = await fetch(`${FIREBASE_URL}/estatisticas.json`);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  return (await resp.json()) || {};
+}
+
+async function atualizarEstatisticas() {
+  try {
+    const atual = await lerEstatisticas();
+    respostas.forEach((r) => {
+      const q = String(r.question_id);
+      const prev = atual[q] || { soma: 0, n: 0 };
+      atual[q] = { soma: (prev.soma || 0) + r.estimation, n: (prev.n || 0) + 1 };
+    });
+    await fetch(`${FIREBASE_URL}/estatisticas.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(atual),
+    });
+  } catch (e) {
+    console.warn("Échec de mise à jour des statistiques :", e);
+  }
+}
+
+async function lerMedias() {
+  try {
+    const est = await lerEstatisticas();
+    const medias = {};
+    Object.entries(est).forEach(([q, v]) => {
+      if (v && v.n > 0) medias[q] = v.soma / v.n;
+    });
+    return medias;
+  } catch (e) {
+    console.warn("Lecture des moyennes :", e);
+    return {};
   }
 }
 
