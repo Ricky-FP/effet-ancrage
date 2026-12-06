@@ -6,7 +6,7 @@ Une expérience cognitive en ligne complète et **gamifiée** sur l'**effet d'an
 
 **Fonctionnalités :**
 - 🌍 Thème géographie / jeu : écran d'accueil chaleureux, **pseudo** au début, barre de progression.
-- 🎡 **Roue de la fortune** (segments de 5 à 100) qui n'affiche que les deux ancres possibles de chaque question.
+- 🎡 **Roue de la fortune** (segments de 5 à 100) affichant tous les nombres ; elle s'arrête sur l'une des deux ancres de chaque question.
 - 🏆 **Statistiques** du joueur et **classement** (top 5 + position) à la fin.
 - 🌐 Interface en **3 langues** : français (défaut), anglais, portugais.
 
@@ -39,7 +39,7 @@ Ce projet reproduit ce paradigme dans un format étendu et ludique : **13 questi
 ### 2.3 Matériel
 
 - Page web single-page en **HTML, CSS et JavaScript purs** (vanilla), sans dépendances.
-- **Roue de la fortune** en SVG/CSS : 20 segments (5, 10, 15… 100) ; seules les **deux ancres** de la question sont affichées.
+- **Roue de la fortune** en SVG/CSS : 20 segments (5, 10, 15… 100) affichant tous les nombres ; la roue s'arrête sur l'une des **deux ancres** de la question.
 - **Pseudo** demandé au début (anonyme), **statistiques** et **classement** à la fin.
 - Backend : **Firebase Realtime Database** (plan Spark).
 

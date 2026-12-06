@@ -497,11 +497,10 @@ function construirRoda(ancreBasse, ancreHaute) {
     grupo.appendChild(fatia);
   }
 
-  // Afficher uniquement les deux ancres
-  const idxBasse = Math.round(ancreBasse / 5 - 1);
-  const idxHaute = Math.round(ancreHaute / 5 - 1);
-  criarEtiqueta(grupo, ancreBasse, idxBasse, raio, centro);
-  if (idxHaute !== idxBasse) criarEtiqueta(grupo, ancreHaute, idxHaute, raio, centro);
+  // Afficher tous les nombres (5, 10, 15 … 100)
+  for (let i = 0; i < n; i++) {
+    criarEtiqueta(grupo, (i + 1) * 5, i, raio, centro);
+  }
 }
 
 function criarEtiqueta(grupo, valor, indice, raio, centro) {
@@ -515,8 +514,8 @@ function criarEtiqueta(grupo, valor, indice, raio, centro) {
   texto.setAttribute("y", y);
   texto.setAttribute("text-anchor", "middle");
   texto.setAttribute("dominant-baseline", "central");
-  texto.setAttribute("font-size", "17");
-  texto.setAttribute("font-weight", "800");
+  texto.setAttribute("font-size", "12");
+  texto.setAttribute("font-weight", "700");
   texto.setAttribute("fill", "#0f766e");
   texto.setAttribute("transform", `rotate(${anguloMedio + 90} ${x} ${y})`);
   texto.textContent = valor;
