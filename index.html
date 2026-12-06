@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudo sobre Estimativas Numéricas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+
+    <!-- TELA 1: CONSENTIMENTO -->
+    <section id="tela-consentimento" class="tela ativa">
+      <h1>Estudo sobre Estimativas Numéricas</h1>
+      <div class="card">
+        <p>Você está sendo convidado(a) a participar de um breve estudo sobre como as
+        pessoas fazem estimativas numéricas.</p>
+
+        <p>A tarefa consiste em:</p>
+        <ol>
+          <li>Girar uma "roda da fortuna" virtual;</li>
+          <li>Responder a uma pergunta de comparação;</li>
+          <li>Fornecer uma estimativa numérica.</li>
+        </ol>
+
+        <p><strong>Duração:</strong> aproximadamente 3 minutos.</p>
+
+        <p><strong>Confidencialidade:</strong> nenhum dado pessoal identificável será
+        coletado. As respostas são registradas de forma anônima e usadas apenas para
+        fins acadêmicos. Sua participação é voluntária e você pode interromper a
+        qualquer momento fechando a página.</p>
+
+        <p>Ao clicar em "Aceito e desejo participar", você declara ter lido e
+        concordado com estes termos.</p>
+      </div>
+      <button id="btn-consentir" class="btn btn-primario">Aceito e desejo participar</button>
+    </section>
+
+    <!-- TELA 2: INSTRUÇÕES + RODA -->
+    <section id="tela-roda" class="tela">
+      <h1>Roda da Fortuna</h1>
+      <div class="card">
+        <p>Clique no botão abaixo para <strong>girar a roda da fortuna</strong>.</p>
+        <p>Observe com atenção o número em que ela parar.</p>
+      </div>
+
+      <div class="roda-wrapper">
+        <div class="ponteiro" aria-hidden="true">▼</div>
+        <svg id="roda" viewBox="0 0 300 300" role="img" aria-label="Roda da fortuna">
+          <g id="grupo-roda"></g>
+          <circle cx="150" cy="150" r="18" fill="#1f2937" />
+          <circle cx="150" cy="150" r="8" fill="#ffffff" />
+        </svg>
+      </div>
+
+      <div id="resultado-roda" class="resultado-roda oculto" aria-live="polite">
+        A roda parou em: <span id="valor-ancora"></span>
+      </div>
+
+      <div class="acoes">
+        <button id="btn-girar" class="btn btn-primario">Girar a roda</button>
+        <button id="btn-continuar-roda" class="btn btn-secundario oculto">Continuar →</button>
+      </div>
+    </section>
+
+    <!-- TELA 3: PERGUNTA DE COMPARAÇÃO -->
+    <section id="tela-comparacao" class="tela">
+      <h1>Pergunta</h1>
+      <div class="card pergunta">
+        <p>O número de países africanos que são membros da ONU é
+        <strong>maior ou menor</strong> que <span id="ancora-comparacao" class="ancora"></span>?</p>
+      </div>
+      <div class="acoes">
+        <button id="btn-maior" class="btn btn-primario">Maior</button>
+        <button id="btn-menor" class="btn btn-secundario">Menor</button>
+      </div>
+    </section>
+
+    <!-- TELA 4: ESTIMATIVA -->
+    <section id="tela-estimativa" class="tela">
+      <h1>Sua Estimativa</h1>
+      <div class="card">
+        <p>Qual é, na sua opinião, o número de países africanos que são membros da ONU?</p>
+        <p class="dica">Digite um número inteiro (sua melhor estimativa).</p>
+      </div>
+      <div class="formulario">
+        <input type="number" id="campo-estimativa" min="0" step="1" placeholder="Ex.: 30" inputmode="numeric" />
+        <button id="btn-enviar-estimativa" class="btn btn-primario">Enviar estimativa</button>
+      </div>
+      <p id="erro-estimativa" class="erro oculto">Por favor, digite um número inteiro válido (0 ou maior).</p>
+    </section>
+
+    <!-- TELA 5: DEBRIEFING -->
+    <section id="tela-debriefing" class="tela">
+      <h1>Obrigado pela sua participação!</h1>
+      <div class="card">
+        <p><strong>Objetivo real do estudo:</strong> esta pesquisa investiga o
+        <em>efeito de ancoragem</em> (Tversky &amp; Kahneman, 1974) — a tendência de
+        nossas estimativas numéricas serem influenciadas por um valor inicial arbitrário.</p>
+
+        <p>Na verdade, a roda da fortuna foi programada para parar sempre em
+        <strong>10</strong> ou <strong>65</strong>, de forma aleatória. Se as estimativas
+        dos participantes que viram 65 forem, em média, maiores do que as dos que viram 10,
+        isso evidencia o efeito de ancoragem.</p>
+
+        <p>Suas respostas foram registradas de forma <strong>anônima</strong>.</p>
+      </div>
+      <button id="btn-finalizar" class="btn btn-primario">Finalizar</button>
+      <p id="status-envio" class="status oculto" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
