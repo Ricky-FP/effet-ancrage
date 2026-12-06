@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Dados exportados (privados) - nao commitar
+export.json
+analysis/export.json
